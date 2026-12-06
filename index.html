@@ -11,14 +11,60 @@
   <body>
     <header>
       <div class="contenedor">
-        <h2 class="tituloHeader">
-          <i data-lucide="gamepad-2"></i> GameVault
-        </h2>
-        <button type="button">+ Nuevo juego</button>
+        <h2 class="tituloHeader"><i data-lucide="gamepad-2"></i> GameVault</h2>
+        <button id="btnN">+ Nuevo juego</button>
       </div>
       <hr class="linea" />
     </header>
 
+    <!-- Modal que aparece en pantalla cuando clickas en +Nuevo juego -->
+
+    <div class="modal" id="modal">
+      <div class="modalContenido">
+        <h2>Nuevo videojuego</h2>
+        <p>
+          Completa los datos para añadir un juego al catálogo de esta sesión.
+        </p>
+        <form action="" id="formulario">
+          <label for="titulo">Titulo</label>
+          <input type="text" id="titulo" required />
+
+          <label for="genero">Genero</label>
+          <input type="text" id="genero" required />
+
+          <label for="plataforma">plataforma</label>
+          <input type="text" id="plataforma" required />
+
+          <label>Año de lanzamiento</label>
+          <input type="number" id="ano" min="1900" required />
+
+          <button id="cancelar">cancelar</button>
+          <button id="enviar">enviar</button>
+        </div>
+        </form>
+    </div>
+
+ <!-- Fin del modal-->
+
+
+        <main>
+            <!--  falta imagen grande -->
+
+
+
+            <div class = "buscar">
+                <input type="search" name="" id="buscador" placeholder="Buscar por titulo">
+
+                <label for="genero">Género</label>
+                <select id="genero" required>
+                    <option value="">Selecciona un género</option>
+                    <option value="Aventura">Aventura</option>
+                    <option value="Supervivencia">Supervivencia</option>
+                    <option value="Shooter">Shooter</option>
+                    <option value="RPG">RPG</option>
+                    <option value="Acción">Acción</option>
+                </select>
+            </div>
 
 
 
@@ -27,16 +73,17 @@
 
 
 
+            
+      <!-- Aparecen pelis -->
 
+          <div id="catalogo"></div>
 
+        </main>
 
-
-
-
-
-    
+        <!-- movida para iconos -->
     <script>
-      lucide.createIcons();
+      lucide.createIcons(); 
     </script>
+    <script src="script.js"></script>
   </body>
 </html>
