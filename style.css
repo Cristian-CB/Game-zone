@@ -1,0 +1,65 @@
+body{
+    background-color: #0F0A15;
+    margin: 0;
+}
+
+
+
+/*Estilos header */
+
+.contenedor{
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 130px ;
+
+}
+
+.tituloHeader{
+    margin: 0;
+    font-size: 28px;
+    color: white;
+    -webkit-text-stroke: 0.5px currentColor;
+}
+
+.linea {
+ margin: -5px 0 0 0 !important ; 
+ border: none;
+ height: 1px;
+ background-color: #2B233A ;
+ width: 100%;
+}
+
+.contenedor button {
+    width:  auto;
+    padding: 15px;
+    color: #0F0A15;
+    border: none;
+    background-color: #BF9AFF ;
+    border-radius: 10px;
+    font-size: 16px;
+    white-space: nowrap;
+    font-weight: bold;
+} 
+
+
+
+
+
+header svg {
+    width: 35px;
+    height: 35px;
+    color: #0F0A15;
+    stroke-width: 2.5;
+    background-color: #BF9AFF;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.tituloHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
