@@ -6,46 +6,50 @@ app=FastAPI()
 
 BASE_DIR = Path(__file__).resolve().parent ## obtiene la carpeta donde está main.py
 
-
 juegos = [
     {
-        "imagen": "https://placehold.co/300x400",
+        "imagen": "",
         "titulo": "The Legend of Zelda: Ocarina of Time",
         "plataforma": "Nintendo 64",
-        "anio": 1998
+        "anio": 1998,
+        "genero": "Aventura"
     },
     {
-        "imagen": "https://placehold.co/300x400",
+        "imagen": "",
         "titulo": "Minecraft",
         "plataforma": "PC",
-        "anio": 2011
+        "anio": 2011,
+        "genero": "Supervivencia"
     },
     {
-        "imagen": "https://placehold.co/300x400",
+        "imagen": "",
         "titulo": "Valorant",
         "plataforma": "PC",
-        "anio": 2020
+        "anio": 2020,
+        "genero": "Shooter"
     },
     {
-        "imagen": "https://placehold.co/300x400",
+        "imagen": "",
         "titulo": "Elden Ring",
         "plataforma": "PC, PlayStation y Xbox",
-        "anio": 2022
+        "anio": 2022,
+        "genero": "RPG"
     },
     {
-        "imagen": "https://placehold.co/300x400",
+        "imagen": "",
         "titulo": "Red Dead Redemption 2",
         "plataforma": "PC, PlayStation y Xbox",
-        "anio": 2018
+        "anio": 2018,
+        "genero": "Acción"
     },
     {
-        "imagen": "https://placehold.co/300x400",
+        "imagen": "",
         "titulo": "God of War",
         "plataforma": "PlayStation",
-        "anio": 2018
+        "anio": 2018,
+        "genero": "Acción"
     }
 ]
-
 
 
 
@@ -61,3 +65,4 @@ def devolverScript():
 @app.get("/juegos")
 def devolverJuegos():
     return juegos
+
