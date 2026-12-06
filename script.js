@@ -3,9 +3,38 @@ const modal = document.getElementById("modal")
 const cerrar = document.getElementById("cancelar")
 const enviar = document.getElementById("enviar")
 const catalogo = document.getElementById("catalogo");
+const buscador = document.getElementById("buscador")
+const selector = document.getElementById("genero")
 
 
 
+
+
+
+
+const formulario = document.getElementById("formulario");
+const titulo = document.getElementById("titulo");
+const generoNuevo = document.getElementById("generoForm");
+const plataforma = document.getElementById("plataforma");
+const anio = document.getElementById("ano");
+
+let lista = []
+
+
+
+
+function filtrarJuegos() {
+
+    const texto = buscador.value.toLowerCase();
+    const textoSelector = selector.value.toLowerCase();
+
+    const filtradas = lista.filter(juego => {
+
+        return juego.titulo.toLowerCase().includes(texto) && (textoSelector === "" || textoSelector === juego.genero.toLowerCase());
+
+    });
+    mostrarJuegos(filtradas);
+}
 
 
 
@@ -20,30 +49,23 @@ function mostrarJuegos(juegoss) {
     
     catalogo.innerHTML = "";
     
-    juegoss.forEach(juegos => {
+    juegoss.forEach(juego => {
+
+
+         catalogo.innerHTML += `
+            <article>
+                <img src="${juego.imagen}" alt="gay">
+                <p>${juego.genero}</p>
+                <h3>${juego.titulo}</h3>
+                <p>${juego.plataforma}</p>
+                <p>${juego.anio}</p>
+            </article>
+        `;
         
-        const article = document.createElement("article");
-        
-        const imagen = document.createElement("img");
-        imagen.src = juegos.imagen;
-        
-        const titulo = document.createElement("h3");
-        titulo.textContent = juegos.titulo;
-        
-        const plataforma = document.createElement("p");
-        plataforma.textContent =  juegos.plataforma;
-        
-        const anio = document.createElement("p");
-        anio.textContent =   juegos.anio;
-        
-        article.appendChild(imagen);
-        article.appendChild(titulo);
-        article.appendChild(plataforma);
-        article.appendChild(anio);
-        
-        catalogo.appendChild(article);
     });
 }
+
+
 
 
 
@@ -60,14 +82,16 @@ async function cargarJuegos() {
     
     
     const respuesta = await fetch ("http://127.0.0.1:8001/juegos")
-    const juegos = await respuesta.json()
-    console.log(juegos);
-    mostrarJuegos(juegos)
+    lista = await respuesta.json()
+    console.log(lista);
+    mostrarJuegos(lista)
     
     
 }
 
 cargarJuegos()
+
+
 
 
 
@@ -80,3 +104,55 @@ btnN.addEventListener("click",()=>{    // click al boton btnN hace esta funcion
 cerrar .addEventListener("click",() => {
     modal.style.display ="none"   //cambia en el css de flex a none
 })
+
+
+
+buscador.addEventListener("input", filtrarJuegos)
+selector.addEventListener("change",filtrarJuegos)
+
+
+formulario.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const nuevoJuego = {
+        titulo: titulo.value,
+        genero: generoNuevo.value,
+        plataforma: plataforma.value,
+        anio: anio.value,
+    };
+
+    lista.push(nuevoJuego);
+
+    filtrarJuegos()
+    formulario.reset();
+
+    modal.style.display = "none";
+
+
+    
+   let existe = Array.from(selector.options).some(opcion => {
+
+    return opcion.value.toLowerCase() === nuevoJuego.genero.toLowerCase();
+
+});
+
+if (!existe) {
+
+    const opcion = document.createElement("option");
+
+    opcion.value = nuevoJuego.genero;
+    opcion.textContent = nuevoJuego.genero;
+
+    selector.appendChild(opcion);
+
+}
+
+
+
+
+
+
+
+});
+
