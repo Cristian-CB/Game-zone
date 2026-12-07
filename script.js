@@ -143,7 +143,7 @@ async function cargarJuegos() {
     
     
     
-    const respuesta = await fetch ("http://127.0.0.1:8001/juegos")
+    const respuesta = await fetch ("/videojuegos")
     lista = await respuesta.json()
     console.log(lista);
     mostrarJuegos(lista)

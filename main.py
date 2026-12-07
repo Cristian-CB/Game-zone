@@ -99,11 +99,11 @@ def inicio():
     return FileResponse(BASE_DIR / "index.html")
 @app.get("/style.css")
 def devolverEstilos():
-    return FileResponse(BASE_DIR / "style.css")
+    return FileResponse(BASE_DIR / "styles.css")
 @app.get("/script.js")
 def devolverScript():
     return FileResponse(BASE_DIR / "script.js")
-@app.get("/juegos")
+@app.get("/videojuegos")
 def devolverJuegos():
     return juegos
 
