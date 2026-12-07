@@ -140,7 +140,7 @@ header svg {
 .buscar { /* Buscador con 2 campos (titulo y genero) */
     margin: 25px auto;
     display: grid;
-    grid-template-columns: 1fr 200px;
+    grid-template-columns: 1fr 0.5fr;
     gap: 15px;
 }
 
@@ -353,6 +353,7 @@ input:hover, select:hover {
     }
 
 }
+
 @media (max-width: 768px) {
     .barraDeBusqueda {
         display: flex;
