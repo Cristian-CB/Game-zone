@@ -34,6 +34,7 @@ function filtrarJuegos() {
 
     });
     mostrarJuegos(filtradas);
+     
 }
 
 
@@ -51,6 +52,10 @@ function mostrarJuegos(juegoss) {
     
     juegoss.forEach(juego => {
 
+    
+        
+
+
 
          catalogo.innerHTML += `
             <article class='tarjeta'>
@@ -64,7 +69,15 @@ function mostrarJuegos(juegoss) {
             </article>
         `;
         
+
+
+
+
+
     });
+
+
+    
 }
 
 
@@ -150,11 +163,9 @@ if (!existe) {
 
 }
 
-
-
-
-
-
-
 });
 
+
+window.addEventListener("scroll", () => {
+    console.log("Scroll:", window.scrollY);
+});

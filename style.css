@@ -130,10 +130,14 @@ header svg {
 }
 
 #catalogo .tarjeta {
-    width: 400px;
+    width: 400px !important;
     border: 1px solid #2f273d;
+    align-self: start;    /* evitar alargamiento de tarjetas */
 }
 
+#catalogo {
+    min-height: 600px;   /*  Evitar scroll por tamano  */
+}
 /* css modal super basico */
 
 
@@ -147,9 +151,6 @@ header svg {
     height: 100%;
     justify-content: center;
     align-items: center;
-
-
-
 
 }
 .modalContenido{
