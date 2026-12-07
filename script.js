@@ -138,17 +138,22 @@ function mostrarJuegos(juegoss) {
 
 // obtener juegos
 
-// anadir control de excepciones !!
+
 async function cargarJuegos() {
-    
-    
-    
-    const respuesta = await fetch ("/videojuegos")
-    lista = await respuesta.json()
-    console.log(lista);
-    mostrarJuegos(lista)
-    
-    
+    try {
+        const respuesta = await fetch("/videojuegos");
+
+        if (!respuesta.ok) {
+            throw new Error("Error al cargar los videojuegos");
+        }
+
+        lista = await respuesta.json();
+        console.log(lista);
+        mostrarJuegos(lista);
+
+    } catch (error) {
+        console.log("Ha ocurrido un error:", error);
+    }
 }
 
 cargarJuegos()
