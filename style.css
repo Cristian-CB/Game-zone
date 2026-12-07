@@ -157,3 +157,19 @@ header svg {
     background-color: #0F0A15;
     padding: 20px;
 }
+
+
+
+/* css modal super basico quitar juego */
+
+
+.divQuitarJuego{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}

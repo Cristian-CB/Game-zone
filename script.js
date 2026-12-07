@@ -1,7 +1,18 @@
+
 const btnN = document.getElementById("btnN") 
 const modal = document.getElementById("modal")
 const cerrar = document.getElementById("cancelar")
 const enviar = document.getElementById("enviar")
+
+
+
+const quitarJuego = document.getElementById("quitarJuego") //boton
+const divQuitarJuego = document.getElementById("divQuitarJuego") //formulario
+const formQuitarJuego = document.getElementById("formQuitarJuego") //formulario
+const cancelarQuitarJuego = document.getElementById("cancelarQuitar")
+const retirar = document.getElementById("retirar")
+const selectQuitarJuego = document.getElementById("selectQuitarJuego")
+
 const catalogo = document.getElementById("catalogo");
 const buscador = document.getElementById("buscador")
 const selector = document.getElementById("genero")
@@ -117,15 +128,54 @@ async function cargarJuegos() {
 cargarJuegos()
 
 
+// modal quitar juego
+quitarJuego.addEventListener("click",()=>{
+     selectQuitarJuego.innerHTML = "";
+    
+    lista.forEach(juego=>{
+        
+        const opcionQuitarJuego = document.createElement("option")
+        opcionQuitarJuego.value = juego.titulo
+        opcionQuitarJuego.textContent= juego.titulo
+        selectQuitarJuego.appendChild(opcionQuitarJuego)
+        console.log(juego)
+    })
+    divQuitarJuego.style.display="flex"
+})
+
+
+
+cancelarQuitarJuego.addEventListener("click",()=>{
+    divQuitarJuego.style.display="none"
+})
+
+formQuitarJuego.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    const borrar = selectQuitarJuego.value;
+
+    console.log("Juego seleccionado:", borrar);
+    console.log("Lista:", lista);
+
+    const indice = lista.findIndex((juego) => juego.titulo === borrar);
+
+    console.log("Índice encontrado:", indice);
+
+    if (indice !== -1) {
+        lista.splice(indice, 1);
+    }
+
+    divQuitarJuego.style.display = "none";
+    filtrarJuegos();
+});
+
+
 
 
 
 btnN.addEventListener("click",()=>{    // click al boton btnN hace esta funcion
     modal.style.display = "flex"; //cambia en el css de none a flex
 })
-
-
-
 cerrar .addEventListener("click",() => {
     modal.style.display ="none"   //cambia en el css de flex a none
 })

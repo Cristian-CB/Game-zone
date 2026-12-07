@@ -17,14 +17,18 @@
       <hr class="linea" />
     </header>
 
-
-  <!--Banner de bienvenida al usuario-->
+    <!--Banner de bienvenida al usuario-->
     <section class="banner">
       <p class="small"><i data-lucide="astroid"></i>TU BIBLIOTECA GAMER</p>
       <p class="big-white">Explora el universo</p>
       <p class="big-color">de los videojuegos</p>
-      <p class="smaller">Descubre los títulos del catálogo, encuentra tus favoritos y <br>añade nuevos juegos a la colección.</p>
-      <a class="botonn" href="#catalogo" style="text-decoration: none;">Explorar catálogo ↓ </a>
+      <p class="smaller">
+        Descubre los títulos del catálogo, encuentra tus favoritos y <br />añade
+        nuevos juegos a la colección.
+      </p>
+      <a class="botonn" href="#catalogo" style="text-decoration: none"
+        >Explorar catálogo ↓
+      </a>
     </section>
 
     <!-- Modal que aparece en pantalla cuando clickas en +Nuevo juego -->
@@ -51,47 +55,61 @@
           <button id="cancelar">cancelar</button>
           <button type="submit" id="enviar">enviar</button>
         </form>
-        </div>
+      </div>
     </div>
 
- <!-- Fin del modal-->
+    <!-- Fin del modal-->
 
+    <main>
+      <!--  falta imagen grande -->
+      <section class="barra de busqueda">
+        <div class="buscar">
+          <input
+            class="s-titulo"
+            type="search"
+            name=""
+            id="buscador"
+            placeholder="Buscar por titulo..."
+          />
 
-        <main>
-            <!--  falta imagen grande -->
+          <select class="s-genero" id="genero" required>
+            <option value="">Selecciona un género</option>
+            <option value="Aventura">Aventura</option>
+            <option value="Supervivencia">Supervivencia</option>
+            <option value="Shooter">Shooter</option>
+            <option value="RPG">RPG</option>
+            <option value="Acción">Acción</option>
+          </select>
+        </div>
 
+        <!-- modal quitar juego -->
+        <button id="quitarJuego">Quitar juego</button>
 
+        <div id="divQuitarJuego" class="divQuitarJuego">
+          <div class="texto">
+            <h3>Quitar videojuego</h3>
+            <p>
+              Selecciona el juego que quieres quitar del catálogo de esta
+              sesión.
+            </p>
+          </div>
+          <form action="" id="formQuitarJuego">
+            <select name="" id="selectQuitarJuego" required></select>
+            <button type="submit " id="retirar">Retirar juego</button>
+          </form>
 
-            <div class = "buscar">
-              <input class="s-titulo" type="search" name="" id="buscador" placeholder="Buscar por titulo...">
+          <button id="cancelarQuitar">Cancelar</button>
+        </div>
+      </section>
 
-              <select class="s-genero" id="genero" required>
-                  <option value="">Selecciona un género</option>
-                  <option value="Aventura">Aventura</option>
-                  <option value="Supervivencia">Supervivencia</option>
-                  <option value="Shooter">Shooter</option>
-                  <option value="RPG">RPG</option>
-                  <option value="Acción">Acción</option>
-              </select>
-            </div>
-
-
-
-
-
-
-
-
-            
       <!-- Aparecen pelis -->
 
-          <div id="catalogo"></div>
+      <div id="catalogo"></div>
+    </main>
 
-        </main>
-
-        <!-- movida para iconos -->
+    <!-- movida para iconos -->
     <script>
-      lucide.createIcons(); 
+      lucide.createIcons();
     </script>
     <script src="script.js"></script>
   </body>
