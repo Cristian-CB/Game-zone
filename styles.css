@@ -395,7 +395,6 @@ input:hover, select:hover {
         box-sizing: border-box;
     }
 }
-
 @media (max-width: 768px) {
     body {
         width: 95%;
@@ -406,6 +405,7 @@ input:hover, select:hover {
     }
 
     #catalogo .tarjeta {
-        width: 100%;
+        width: 70%;
+        margin: 5px auto;
     }
 }
