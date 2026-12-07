@@ -353,3 +353,17 @@ input:hover, select:hover {
     }
 
 }
+@media (max-width: 768px) {
+    .barraDeBusqueda {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .barraDeBusqueda input,
+    .barraDeBusqueda select,
+    .barraDeBusqueda button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
