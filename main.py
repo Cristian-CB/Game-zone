@@ -12,39 +12,39 @@ app.mount("/img", StaticFiles(directory=BASE_DIR / "img"), name="img")
 juegos = [
     {
         "imagen": "img/starwars.jpg",
-        "titulo": "Space Quest",
-        "descripcion": "Aventura de exploración espacial",
+        "titulo": "Star Wars Jedi: Survivor",
+        "descripcion": "Aventura de acción espacial",
         "precio": 35,
         "anio": 2023,
-        "genero": "Aventura"
+        "genero": "Acción"
     },
     {
         "imagen": "img/mariokart.jpg",
-        "titulo": "Rally Legends",
-        "descripcion": "Simulador de carreras",
+        "titulo": "Mario Kart 8 Deluxe",
+        "descripcion": "Carreras con personajes de Mario",
         "precio": 45,
-        "anio": 2021,
+        "anio": 2017,
         "genero": "Carreras"
     },
     {
         "imagen": "img/hollowknight.jpg",
-        "titulo": "Pixel Kingdom",
-        "descripcion": "Juego de descripcions y aventura",
+        "titulo": "Hollow Knight",
+        "descripcion": "Exploración y combate",
         "precio": 25,
         "anio": 2017,
-        "genero": "descripcions"
+        "genero": "Metroidvania"
     },
     {
         "imagen": "img/thelastofus.jpg",
-        "titulo": "Mystery Island",
-        "descripcion": "Juego de puzles y misterio",
+        "titulo": "The Last of Us Part II",
+        "descripcion": "Supervivencia postapocalíptica",
         "precio": 30,
-        "anio": 2022,
-        "genero": "Acción"
+        "anio": 2020,
+        "genero": "Supervivencia"
     },
     {
         "imagen": "img/fc26.jpg",
-        "titulo": "Football Stars",
+        "titulo": "EA Sports FC 26",
         "descripcion": "Simulador de fútbol",
         "precio": 50,
         "anio": 2025,
@@ -52,40 +52,40 @@ juegos = [
     },
     {
         "imagen": "img/minecraft.jpg",
-        "titulo": "City Builder",
-        "descripcion": "Juego de construcción y estrategia",
+        "titulo": "Minecraft",
+        "descripcion": "Construcción y supervivencia",
         "precio": 40,
         "anio": 2011,
         "genero": "Supervivencia"
     },
     {
-        "imagen": "img/zelda.jpg",
-        "titulo": "The Legend of Zelda: Ocarina of Time",
-        "descripcion": "Aventura de fantasía y exploración",
-        "precio": 90,
-        "anio": 2026,
-        "genero": "Aventura"
-    },
+    "imagen": "img/zelda.jpg",
+    "titulo": "The Legend of Zelda: Ocarina of Time",
+    "descripcion": "Aventura de fantasía",
+    "precio": 90,
+    "anio": 2026,
+    "genero": "Aventura"
+},
     {
         "imagen": "img/valorant.jpg",
         "titulo": "Valorant",
-        "descripcion": "Shooter táctico multijugador por equipos",
-        "precio": 67,
+        "descripcion": "Shooter táctico por equipos",
+        "precio": 0,
         "anio": 2020,
         "genero": "Shooter"
     },
     {
         "imagen": "img/elden.jpg",
         "titulo": "Elden Ring",
-        "descripcion": "Juego de rol y aventura en un jkiuuuuuuopl;;i0mundo abierto de fantasía",
-        "precio": 30,
+        "descripcion": "RPG de mundo abierto",
+        "precio": 40,
         "anio": 2022,
         "genero": "RPG"
     },
     {
         "imagen": "img/rdr.jpg",
         "titulo": "Red Dead Redemption 2",
-        "descripcion": "Aventura de acción ambientada en el Salvaje Oeste",
+        "descripcion": "Aventura en el Salvaje Oeste",
         "precio": 20,
         "anio": 2018,
         "genero": "Acción"
