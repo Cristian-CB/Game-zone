@@ -12,16 +12,31 @@
 <body>
     <header>
         <div class="contenedor">
+          <div>
             <h2 class="tituloHeader">
                 <i data-lucide="gamepad-2"></i> GameZone
             </h2>
         </div>
+          <nav>
+            <a href="#banner">inicio</a>
+            <a href="#barraDeBusqueda">Buscador</a>
+            <a href="#catalogo">catalogo</a>
+         </nav>
+
+
+
+
+        </div>
+        
+
+
+        
         <hr class="linea" />
-    </header>
+      </header>
 
     <!-- Banner de bienvenida al usuario -->
     <section class="banner">
-      <p class="small"><i data-lucide="astroid"></i>TU BIBLIOTECA GAMER</p>
+      <p class="small" id="banner"><i data-lucide="astroid"></i>TU BIBLIOTECA GAMER</p>
       <p class="big-white">Explora el universo</p>
       <p class="big-color">de los videojuegos</p>
       <p class="smaller">
@@ -37,8 +52,8 @@
     <div class="modal" id="modal">
 
       <div class="modalContenido">
-        <h2 style="font-weight: bolder;">Nuevo videojuego</h2>
-        <p class="smaller">
+        <h2  id="tituloModal" style="font-weight: bolder;">Nuevo videojuego</h2>
+        <p id ="p-modal" class="smaller">
           Completa los datos para añadir un juego al catálogo de esta sesión.
         </p>
         <form action="" id="formulario" class="form-add">
@@ -61,6 +76,16 @@
             <label>Año de lanzamiento</label><br>
             <input type="number" id="ano" min="1900" required /><br>
           </div>
+         
+          <div class="campo-i">
+            <label>Precio</label><br>
+            <input type="number" id="precio"  required /><br>
+          </div>
+         
+          <div class="campo-i">
+            <label>Selecciona una imagen:</label>
+              <input type="file" accept="image/*" id = "imagen">
+          </div>
 
           <div class="buttons">
             <button class="cancel-b" id="cancelar">Cancelar</button>
@@ -72,7 +97,7 @@
 
     <main>
         <!-- Barra de búsqueda -->
-        <section class="barraDeBusqueda">
+        <section class="barraDeBusqueda" id="barraDeBusqueda">
             <div class="buscarJuegos">
                 <h2>Buscar juegos</h2>
 
@@ -112,6 +137,29 @@
                 </div>
             </div>
         </section>
+
+        <!-- modal editar -->
+
+
+        <div class = "div-selector-editar" id = "div-selector-editar">
+          <div class="modalContenido1">
+          <h2>Editar videojuego</h2>
+          <p>Juego que quieres editar</p>
+          <select name="" id="selector-editar">
+            <option value="">seleciona un juego</option>
+
+
+          </select>
+        </div>
+
+        </div>
+
+
+
+
+
+
+
 
         <!-- Modal quitar juego -->
         <div id="divQuitarJuego" class="divQuitarJuego">

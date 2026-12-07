@@ -1,4 +1,6 @@
 
+
+//botones primer modal -- juego nuevo
 const btnN = document.getElementById("btnN") 
 const modal = document.getElementById("modal")
 const cerrar = document.getElementById("cancelar")
@@ -13,6 +15,20 @@ const cancelarQuitarJuego = document.getElementById("cancelarQuitar")
 const retirar = document.getElementById("retirar")
 const selectQuitarJuego = document.getElementById("selectQuitarJuego")
 
+
+
+//tercer modal editar
+
+const divEditar = document.getElementById("div-selector-editar")
+const selectorEditar = document.getElementById("selector-editar")
+
+
+
+
+
+
+
+
 const catalogo = document.getElementById("catalogo");
 const buscador = document.getElementById("buscador")
 const selector = document.getElementById("genero")
@@ -22,12 +38,20 @@ const selector = document.getElementById("genero")
 
 
 
-
+// datos formulario modal anadir juego
+const pModal = document.getElementById("p-modal")
+const tituloModal = document.getElementById("tituloModal")
 const formulario = document.getElementById("formulario");
 const titulo = document.getElementById("titulo");
 const generoNuevo = document.getElementById("generoForm");
 const plataforma = document.getElementById("plataforma");
 const anio = document.getElementById("ano");
+const precio = document.getElementById("precio")
+const imagen = document.getElementById("imagen")
+
+//tercer modal
+const editar = document.getElementById("editar")
+
 
 let lista = []
 
@@ -188,31 +212,118 @@ buscador.addEventListener("input", filtrarJuegos)
 selector.addEventListener("change",filtrarJuegos)
 
 
+
+
+
+
+
+
+
+//Tercer modal editar
+
+editar.addEventListener("click", ()=>{
+
+    divEditar.style.display="flex"
+    
+    
+    
+    
+    lista.forEach(juego=>{
+        const opcion = document.createElement("option")
+        opcion.value = juego.titulo
+        opcion.textContent = juego.titulo
+        selectorEditar.appendChild(opcion)
+
+    })
+
+   
+})
+
+
+let juegoEditando = null
+
+selectorEditar.addEventListener("change",()=>{
+
+
+    const juego = lista.find(juego => { return juego.titulo === selectorEditar.value })
+
+    titulo.value = juego.titulo;
+    generoNuevo.value = juego.genero;
+    plataforma.value = juego.plataforma;
+    anio.value = juego.anio;
+    precio.value = juego.precio;
+
+    divEditar.style.display="none"
+    modal.style.display = "flex"
+    tituloModal.value = "Editar videojuego"
+    tituloModal.textContent = "Editar videojuego"
+    enviar.textContent="Editar videojuego"
+    pModal.textContent="Completa los datos para editar un juego del catálogo de esta sesión."
+    
+    juegoEditando=juego
+
+
+})
+
+
+
 formulario.addEventListener("submit", (event) => {
 
+
+
+
+
     event.preventDefault();
+    /*imagen.value devuelve la ruta falsa del archivo, no la imagen.
+    imagen.files[0] obtiene el archivo seleccionado.
+    URL.createObjectURL() crea una dirección para poder mostrarlo en un <img>.*/
+
+    if (juegoEditando === null){
 
     const nuevoJuego = {
-        imagen: "https://placehold.co/300x400",
+        imagen:  URL.createObjectURL(imagen.files[0]),    
         titulo: titulo.value,
         genero: generoNuevo.value,
         plataforma: plataforma.value,
         anio: anio.value,
+        precio : precio.value
     };
 
     lista.push(nuevoJuego);
-    mostrarJuegos(lista)
-    filtrarJuegos()
-    formulario.reset();
-
-    modal.style.display = "none";
 
 
-    
-   let existe = Array.from(selector.options).some(opcion => {
 
-    return opcion.value.toLowerCase() === nuevoJuego.genero.toLowerCase();
 
+
+}else {
+
+    juegoEditando.titulo = titulo.value;
+    juegoEditando.genero = generoNuevo.value;
+    juegoEditando.plataforma = plataforma.value;
+    juegoEditando.anio = anio.value;
+    juegoEditando.precio = precio.value;
+
+    if (imagen.files[0]) {
+        juegoEditando.imagen = URL.createObjectURL(imagen.files[0]);
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+    //comprueba si ese genero existe 
+    //array.from convierte en un array las opciones del selector
+    //el for each para q revise todos los generos
+    lista.forEach(juego=>{ existe =  Array.from(selector.options).some(opcion => {
+    return opcion.value.toLowerCase() === juego.genero.toLowerCase();})
+   
 });
 
 if (!existe) {
@@ -225,6 +336,19 @@ if (!existe) {
     selector.appendChild(opcion);
 
 }
+mostrarJuegos(lista)
+filtrarJuegos()
+formulario.reset()
+modal.style.display="none"
+juegoEditando = null
+
+
+
+//restaurar texto del modal
+tituloModal.textContent = "Nuevo videojuego";
+enviar.textContent = "Añadir juego";
+pModal.textContent = "Completa los datos para añadir un juego al catálogo de esta sesión.";
+
 
 });
 
@@ -232,3 +356,4 @@ if (!existe) {
 window.addEventListener("scroll", () => {
     console.log("Scroll:", window.scrollY);
 });
+
