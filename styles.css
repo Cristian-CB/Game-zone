@@ -263,16 +263,37 @@ header svg {
     border: 1px solid #2f273d;
     border-radius: 10px;
 }
-
+/* modal quitar juego */
 .divQuitarJuego {
-    width: 400px;
-    margin: 30px auto;
-    display: flex;
-    flex-direction: row;
+     display: none;
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     justify-content: center;
+     align-items: center;
+     z-index: 100000;
+
+}
+.modalQuitarContenido{
     background-color: #1c1527;
     padding: 25px;
     border: 1px solid #2f273d;
     border-radius: 10px;
+
+}
+#formQuitarJuego #selectQuitarJuego{
+    width: 100%;
+   
+    
+}
+#formQuitarJuego .botoness{
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin: 10px;
+  
 }
 
 .modalContenido input, 
