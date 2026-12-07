@@ -72,10 +72,9 @@ function mostrarJuegos(juegoss) {
             <article class='tarjeta'>
                 <img src='${juego.imagen}' alt='${juego.titulo}'>
                 <div class='info'>
-                    <p>${juego.genero}</p>
-                    <h3>${juego.titulo}</h3>
-                    <p>${juego.plataforma}</p>
-                    <p>${juego.anio}</p>
+                    <p class='capsule'>${juego.genero}</p>
+                    <h3 class='titulito'>${juego.titulo}</h3>
+                    <p class='details'>${juego.precio}€ · ${juego.anio}</p>
                 </div>
             </article>
         `;

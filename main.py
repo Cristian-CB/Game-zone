@@ -1,51 +1,54 @@
-from fastapi import FastAPI
-from fastapi.responses import FileResponse ## para devolver archivos
 from pathlib import Path
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles ## para leer archivos estaticos (img/jpg)
+from fastapi.responses import FileResponse ## para devolver archivos
 
 app=FastAPI()
 
 BASE_DIR = Path(__file__).resolve().parent ## obtiene la carpeta donde está main.py
 
+app.mount("/img", StaticFiles(directory=BASE_DIR / "img"), name="img")
+
 juegos = [
     {
-        "imagen": "",
+        "imagen": "img/zelda.jpg",
         "titulo": "The Legend of Zelda: Ocarina of Time",
-        "plataforma": "Nintendo 64",
-        "anio": 1998,
+        "precio": 30,
+        "anio": 2026,
         "genero": "Aventura"
     },
     {
-        "imagen": "",
+        "imagen": "img/minecraft.jpg",
         "titulo": "Minecraft",
-        "plataforma": "PC",
+        "precio": 30,
         "anio": 2011,
         "genero": "Supervivencia"
     },
     {
-        "imagen": "",
+        "imagen": "img/valorant.jpg",
         "titulo": "Valorant",
-        "plataforma": "PC",
+        "precio": 30,
         "anio": 2020,
         "genero": "Shooter"
     },
     {
-        "imagen": "",
+        "imagen": "img/elden.jpg",
         "titulo": "Elden Ring",
-        "plataforma": "PC, PlayStation y Xbox",
+        "precio": 30,
         "anio": 2022,
         "genero": "RPG"
     },
     {
-        "imagen": "",
+        "imagen": "img/rdr.jpg",
         "titulo": "Red Dead Redemption 2",
-        "plataforma": "PC, PlayStation y Xbox",
+        "precio": 30,
         "anio": 2018,
         "genero": "Acción"
     },
     {
-        "imagen": "",
+        "imagen": "img/gow.jpg",
         "titulo": "God of War",
-        "plataforma": "PlayStation",
+        "precio": 30,
         "anio": 2018,
         "genero": "Acción"
     }
