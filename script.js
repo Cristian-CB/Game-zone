@@ -74,7 +74,10 @@ function mostrarJuegos(juegoss) {
                 <div class='info'>
                     <p class='capsule'>${juego.genero}</p>
                     <h3 class='titulito'>${juego.titulo}</h3>
-                    <p class='details'>${juego.precio}€ · ${juego.anio}</p>
+                    <div class='info2'>
+                    <p class='details'>${juego.plataforma} · ${juego.anio}</p>
+                    <p class='capsule'>${juego.precio}€</p>
+                    </div>
                 </div>
             </article>
         `;
