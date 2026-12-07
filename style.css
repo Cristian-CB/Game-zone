@@ -94,6 +94,57 @@ header svg {
 .banner .smaller {color:#dfcfd9; line-height: 25px; margin-bottom: 30px;}
 
 
+
+.barraDeBusqueda {
+display: grid;
+grid-template-columns: 55% 1fr;
+align-items: center;
+justify-content: center;
+grid-gap: 20px;
+    
+
+
+}
+
+
+.buscarJuegos , .gestion{
+    border-radius: 10px;
+    background-color: #221830;
+    padding: 20px;
+    height: 150px;
+    border: 1px solid #2f273d;
+
+
+
+}
+.barraDeBusqueda .buscar {
+    margin: 3px 0 0px 0px;
+}
+
+.botonn{
+    width: 100%;
+    height:40px;
+    margin: -10px;
+    padding: 2px;   
+}
+.btnSecs{
+    display: grid;
+    grid-template-columns:1fr 1fr  ;
+    justify-content: space-between;
+    margin: 15px;
+}
+
+.btnSecs button {
+    background-color: #221830;
+    width: 90%;
+    margin: 0 5px ;
+    color: lightgrey;
+    border-radius:10px ;
+    border: 1px solid #2f273d;
+
+    
+}
+
 .buscar {
     margin: 25px auto;
     display: grid;
@@ -107,6 +158,27 @@ header svg {
     border-radius: 5px;
     color: white;
 }
+
+/* LABELS: cada label con su campo (buscador) */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+
+
 
 .tituloHeader {
     display: flex;
@@ -173,7 +245,7 @@ header svg {
     height: 100%;
     justify-content: center;
     align-items: center;
-
+    z-index: 1000;
 }
 .modalContenido{
     background-color: #1c1527;
@@ -183,7 +255,22 @@ header svg {
 }
 
 
-.form-add label {margin-bottom: 0; font-weight: bold;}
+.form-anadir {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-anadir label {margin-bottom: 0; margin-top: 8px; font-weight: bold;}
+
+.form-anadir .btnesCS{
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    gap: 10px;
+}
+
+
 
 
 /* css modal super basico quitar juego */
