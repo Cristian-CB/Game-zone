@@ -53,12 +53,14 @@ function mostrarJuegos(juegoss) {
 
 
          catalogo.innerHTML += `
-            <article>
-                <img src="${juego.imagen}" alt="gay">
-                <p>${juego.genero}</p>
-                <h3>${juego.titulo}</h3>
-                <p>${juego.plataforma}</p>
-                <p>${juego.anio}</p>
+            <article class='tarjeta'>
+                <img src='${juego.imagen}' alt='${juego.titulo}'>
+                <div class='info'>
+                    <p>${juego.genero}</p>
+                    <h3>${juego.titulo}</h3>
+                    <p>${juego.plataforma}</p>
+                    <p>${juego.anio}</p>
+                </div>
             </article>
         `;
         

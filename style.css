@@ -1,5 +1,6 @@
 body{
     background-color: #0F0A15;
+    color: white;
     margin: 0;
 }
 
@@ -8,20 +9,17 @@ body{
 /*Estilos header */
 
 .contenedor{
-    margin: 0;
+    width: 80%;
+    margin: 0 auto;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 130px ;
-
 }
 
 .tituloHeader{
-    margin: 0;
-    font-size: 28px;
-    color: white;
-    -webkit-text-stroke: 0.5px currentColor; /*   mas bold */
+    font-size: 20px;
+    margin: 20px;
 }
 
 .linea {
@@ -32,32 +30,87 @@ body{
  width: 100%;
 }
 
-.contenedor button {
-    width:  auto;
+button, .botonn {
+    border: none;
+    width: fit-content;
     padding: 15px;
     color: #0F0A15;
-    border: none;
     background-color: #BF9AFF ;
     border-radius: 10px;
     font-size: 16px;
-    white-space: nowrap;
     font-weight: bold;
-} 
-
-.contenedor button:hover {
-    background-color: #D3BAFF;
 }
 
+button:hover {
+    background-color: #D3BAFF;
+}
 
 
 header svg {
     width: 35px;
     height: 35px;
     color: #0F0A15;
-    stroke-width: 2.5;
+    stroke-width: 2;
     background-color: #BF9AFF;
     border-radius: 10px;
     padding: 5px;
+}
+
+
+.banner {
+    width: 70%;
+    min-width: 70%;
+    margin: 25px auto;
+    border: 1px solid #2f273d;
+    border-radius: 15px;
+    padding: 40px 40px;
+    background: linear-gradient(to right, #0f0b1a, #160e27);
+}
+
+.banner .small {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    color: #c7a1fe;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.small svg {width: 15px; }
+
+.banner .big-white {
+    font-size: xxx-large;
+    font-weight: 900;
+    margin-top: 35px;
+    margin-bottom: 0;
+    line-height: 30px;
+}
+
+.banner .big-color {
+    font-size: xxx-large;
+    font-weight: 900;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #c7a1fe;
+}
+
+.banner .smaller {color:#dfcfd9; line-height: 25px; margin-bottom: 30px;}
+
+
+.buscar {
+    width: 75%;
+    min-width: 75%;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    grid-gap: 10px;
+}
+
+.buscar input[type="search"], select{
+    background-color: #15111f;
+    padding: 10px 15px;
+    border-radius: 5px;
+    color: white;
 }
 
 .tituloHeader {
@@ -66,7 +119,20 @@ header svg {
     gap: 10px;
 }
 
+#catalogo {
+    width: 70%;
+    min-width: 70%;
+    margin: auto;
+    display: grid;  
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    justify-content: space-between;
+}
 
+#catalogo .tarjeta {
+    width: 400px;
+    border: 1px solid #2f273d;
+}
 
 /* css modal super basico */
 

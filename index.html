@@ -11,11 +11,21 @@
   <body>
     <header>
       <div class="contenedor">
-        <h2 class="tituloHeader"><i data-lucide="gamepad-2"></i> GameVault</h2>
-        <button id="btnN">+ Nuevo juego</button>
+        <h2 class="tituloHeader"><i data-lucide="gamepad-2"></i> GameZone</h2>
+        <button id="btnN" class="botonn">+ Nuevo juego</button>
       </div>
       <hr class="linea" />
     </header>
+
+
+  <!--Banner de bienvenida al usuario-->
+    <section class="banner">
+      <p class="small"><i data-lucide="astroid"></i>TU BIBLIOTECA GAMER</p>
+      <p class="big-white">Explora el universo</p>
+      <p class="big-color">de los videojuegos</p>
+      <p class="smaller">Descubre los títulos del catálogo, encuentra tus favoritos y <br>añade nuevos juegos a la colección.</p>
+      <a class="botonn" href="#catalogo" style="text-decoration: none;">Explorar catálogo ↓ </a>
+    </section>
 
     <!-- Modal que aparece en pantalla cuando clickas en +Nuevo juego -->
 
@@ -53,17 +63,16 @@
 
 
             <div class = "buscar">
-                <input type="search" name="" id="buscador" placeholder="Buscar por titulo">
+              <input class="s-titulo" type="search" name="" id="buscador" placeholder="Buscar por titulo...">
 
-                <label for="genero">Género</label>
-                <select id="genero" required>
-                    <option value="">Selecciona un género</option>
-                    <option value="Aventura">Aventura</option>
-                    <option value="Supervivencia">Supervivencia</option>
-                    <option value="Shooter">Shooter</option>
-                    <option value="RPG">RPG</option>
-                    <option value="Acción">Acción</option>
-                </select>
+              <select class="s-genero" id="genero" required>
+                  <option value="">Selecciona un género</option>
+                  <option value="Aventura">Aventura</option>
+                  <option value="Supervivencia">Supervivencia</option>
+                  <option value="Shooter">Shooter</option>
+                  <option value="RPG">RPG</option>
+                  <option value="Acción">Acción</option>
+              </select>
             </div>
 
 
