@@ -17,8 +17,16 @@ body{
 
 .nav a {
     text-decoration: none;
-    color: #bea3ec;
-    
+    color: #bea3ec99;
+    margin: 5px;
+    padding: 9px;
+}
+
+.nav a:hover {
+    transition: background-color 0.2s ease;
+    border-radius: 10px;
+    background-color: rgba(55, 4, 94, 0.163);
+    border: none;
 }
 
 header {margin-top: 15px !important;}
@@ -44,7 +52,7 @@ button, .botonn {
     font-weight: bold;
 }
 
-button:hover, .botonn:hover {background-color: #D3BAFF;}
+button:hover, .botonn:hover {background-color: #d2bbf8;}
 
 .botonn-long {width: 100%; padding: 10px;}
 
@@ -140,7 +148,7 @@ header svg {
 .buscar { /* Buscador con 2 campos (titulo y genero) */
     margin: 25px auto;
     display: grid;
-    grid-template-columns: 1fr 0.5fr;
+    grid-template-columns: 1fr 200px;
     gap: 15px;
 }
 
