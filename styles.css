@@ -190,6 +190,7 @@ header svg {
 
 
 #catalogo {
+    width: 100%;
     margin: 20px auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -197,17 +198,14 @@ header svg {
     min-height: 600px;
 }
 #catalogo .tarjeta {
-    width: 400px !important;
-    align-self: start;    /* evitar alargamiento de tarjetas */
-    
+    width: 100%;
+    box-sizing: border-box;
+    align-self: start;
     border: 1px solid #2f273d;
     border-radius: 10px;
     display: grid;
     position: relative;
-    height: 280;
-    margin: 5px auto;
-    object-fit: fill;
-
+    margin: 5px 0;
 }
 
 .tarjeta img {
@@ -398,9 +396,16 @@ input:hover, select:hover {
     }
 }
 
-
 @media (max-width: 768px) {
+    body {
+        width: 95%;
+    }
+
     #catalogo {
-        grid-template-columns: repeat(1, 1fr);
+        grid-template-columns: 1fr;
+    }
+
+    #catalogo .tarjeta {
+        width: 100%;
     }
 }
