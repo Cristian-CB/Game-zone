@@ -44,7 +44,7 @@ const tituloModal = document.getElementById("tituloModal")
 const formulario = document.getElementById("formulario");
 const titulo = document.getElementById("titulo");
 const generoNuevo = document.getElementById("generoForm");
-const plataforma = document.getElementById("plataforma");
+const descripcion = document.getElementById("descripcion");
 const anio = document.getElementById("ano");
 const precio = document.getElementById("precio")
 const imagen = document.getElementById("imagen")
@@ -99,7 +99,7 @@ function mostrarJuegos(juegoss) {
                     <p class='capsule'>${juego.genero}</p>
                     <h3 class='titulito'>${juego.titulo}</h3>
                     <div class='info2'>
-                    <p class='details'>${juego.plataforma} · ${juego.anio}</p>
+                    <p class='details'>${juego.descripcion} · ${juego.anio}</p>
                     <p class='capsule'>${juego.precio}€</p>
                     </div>
                 </div>
@@ -254,7 +254,7 @@ selectorEditar.addEventListener("change",()=>{
 
     titulo.value = juego.titulo;
     generoNuevo.value = juego.genero;
-    plataforma.value = juego.plataforma;
+    descripcion.value = juego.descripcion;
     anio.value = juego.anio;
     precio.value = juego.precio;
 
@@ -289,7 +289,7 @@ formulario.addEventListener("submit", (event) => {
         imagen:  URL.createObjectURL(imagen.files[0]),    
         titulo: titulo.value,
         genero: generoNuevo.value,
-        plataforma: plataforma.value,
+        descripcion: descripcion.value,
         anio: anio.value,
         precio : precio.value
     };
@@ -304,7 +304,7 @@ formulario.addEventListener("submit", (event) => {
 
     juegoEditando.titulo = titulo.value;
     juegoEditando.genero = generoNuevo.value;
-    juegoEditando.plataforma = plataforma.value;
+    juegoEditando.descripcion = descripcion.value;
     juegoEditando.anio = anio.value;
     juegoEditando.precio = precio.value;
 
