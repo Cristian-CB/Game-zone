@@ -188,25 +188,14 @@ header svg {
     gap: 10px;
 }
 
-#catalogo {
-    margin: 20px auto;
-    display: flex;  
-    flex-direction: row;
-    flex-wrap: wrap;
-    min-height: 600px;   /*  Evitar scroll por tamano  */
-    
-}
 
 #catalogo {
     margin: 20px auto;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
     min-height: 600px;
 }
-
 #catalogo .tarjeta {
     width: 400px !important;
     align-self: start;    /* evitar alargamiento de tarjetas */
@@ -214,7 +203,6 @@ header svg {
     border: 1px solid #2f273d;
     border-radius: 10px;
     display: grid;
-    grid-template-row: 1fr 0.6fr;
     position: relative;
     height: 280;
     margin: 5px auto;
@@ -386,5 +374,12 @@ input:hover, select:hover {
     .barraDeBusqueda button {
         width: 100%;
         box-sizing: border-box;
+    }
+}
+
+
+@media (max-width: 768px) {
+    #catalogo {
+        grid-template-columns: repeat(1, 1fr);
     }
 }
