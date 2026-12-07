@@ -42,7 +42,7 @@ function filtrarJuegos() {
 
 
 
-
+let alturaMaxima = 0;
 
 console.log(catalogo);
 //mostrar juegos
@@ -75,6 +75,16 @@ function mostrarJuegos(juegoss) {
 
 
     });
+
+
+     let alturaActual = catalogo.scrollHeight;
+
+    if (alturaActual > alturaMaxima) {
+        alturaMaxima = alturaActual;
+    }
+
+    catalogo.style.minHeight = alturaMaxima + "px";
+
 
 
     
@@ -131,6 +141,7 @@ formulario.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const nuevoJuego = {
+        imagen: "https://placehold.co/300x400",
         titulo: titulo.value,
         genero: generoNuevo.value,
         plataforma: plataforma.value,
@@ -138,7 +149,7 @@ formulario.addEventListener("submit", (event) => {
     };
 
     lista.push(nuevoJuego);
-
+    mostrarJuegos(lista)
     filtrarJuegos()
     formulario.reset();
 
