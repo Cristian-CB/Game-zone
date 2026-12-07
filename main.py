@@ -77,7 +77,7 @@ juegos = [
     {
         "imagen": "img/elden.jpg",
         "titulo": "Elden Ring",
-        "descripcion": "Juego de rol y aventura en un mundo abierto de fantasía",
+        "descripcion": "Juego de rol y aventura en un jkiuuuuuuopl;;i0mundo abierto de fantasía",
         "precio": 30,
         "anio": 2022,
         "genero": "RPG"
