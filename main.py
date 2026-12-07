@@ -11,29 +11,73 @@ app.mount("/img", StaticFiles(directory=BASE_DIR / "img"), name="img")
 
 juegos = [
     {
-        "imagen": "img/zelda.jpg",
-        "titulo": "The Legend of Zelda: Ocarina of Time",
-        "precio": 30,
-        "anio": 2026,
+        "imagen": "img/starwars.jpg",
+        "titulo": "Space Quest",
+        "plataforma": "Aventura de exploración espacial",
+        "precio": 35,
+        "anio": 2023,
         "genero": "Aventura"
     },
     {
-        "imagen": "img/minecraft.jpg",
-        "titulo": "Minecraft",
+        "imagen": "img/mariokart.jpg",
+        "titulo": "Rally Legends",
+        "plataforma": "Simulador de carreras",
+        "precio": 45,
+        "anio": 2021,
+        "genero": "Carreras"
+    },
+    {
+        "imagen": "img/hollowknight.jpg",
+        "titulo": "Pixel Kingdom",
+        "plataforma": "Juego de plataformas y aventura",
+        "precio": 25,
+        "anio": 2017,
+        "genero": "Plataformas"
+    },
+    {
+        "imagen": "img/thelastofus.jpg",
+        "titulo": "Mystery Island",
+        "plataforma": "Juego de puzles y misterio",
         "precio": 30,
+        "anio": 2022,
+        "genero": "Acción"
+    },
+    {
+        "imagen": "img/fc26.jpg",
+        "titulo": "Football Stars",
+        "plataforma": "Simulador de fútbol",
+        "precio": 50,
+        "anio": 2025,
+        "genero": "Deportes"
+    },
+    {
+        "imagen": "img/minecraft.jpg",
+        "titulo": "City Builder",
+        "plataforma": "Juego de construcción y estrategia",
+        "precio": 40,
         "anio": 2011,
         "genero": "Supervivencia"
     },
     {
+        "imagen": "img/zelda.jpg",
+        "titulo": "The Legend of Zelda: Ocarina of Time",
+        "plataforma": "Aventura de fantasía y exploración",
+        "precio": 90,
+        "anio": 2026,
+        "genero": "Aventura"
+    },
+    {
         "imagen": "img/valorant.jpg",
         "titulo": "Valorant",
-        "precio": 30,
+        "plataforma": "Shooter táctico multijugador por equipos",
+        "precio": 67,
         "anio": 2020,
         "genero": "Shooter"
     },
     {
         "imagen": "img/elden.jpg",
         "titulo": "Elden Ring",
+        "plataforma": "Juego de rol y aventura en un mundo abierto de fantasía",
         "precio": 30,
         "anio": 2022,
         "genero": "RPG"
@@ -41,14 +85,8 @@ juegos = [
     {
         "imagen": "img/rdr.jpg",
         "titulo": "Red Dead Redemption 2",
-        "precio": 30,
-        "anio": 2018,
-        "genero": "Acción"
-    },
-    {
-        "imagen": "img/gow.jpg",
-        "titulo": "God of War",
-        "precio": 30,
+        "plataforma": "Aventura de acción ambientada en el Salvaje Oeste",
+        "precio": 20,
         "anio": 2018,
         "genero": "Acción"
     }
