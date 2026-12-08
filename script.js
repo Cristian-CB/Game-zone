@@ -65,7 +65,8 @@ function filtrarJuegos() {
 
     const filtradas = lista.filter(juego => {
 
-        return juego.titulo.toLowerCase().includes(texto) && (textoSelector === "" || textoSelector === juego.genero.toLowerCase());
+        return juego.titulo.toLowerCase().includes(texto) && (textoSelector === "" 
+            || textoSelector === juego.genero.toLowerCase());
 
     });
     mostrarJuegos(filtradas);
@@ -78,19 +79,18 @@ function filtrarJuegos() {
 
 
 let alturaMaxima = 0;
-
 console.log(catalogo);
 //mostrar juegos
 function mostrarJuegos(juegoss) {
     
     catalogo.innerHTML = "";
+
+    if (juegoss.length === 0) {
+        catalogo.innerHTML = "<p>No se encontraron videojuegos.</p>";
+        return;
+    }
     
     juegoss.forEach(juego => {
-
-    
-        
-
-
 
          catalogo.innerHTML += `
             <article class='tarjeta'>
@@ -105,26 +105,13 @@ function mostrarJuegos(juegoss) {
                 </div>
             </article>
         `;
-        
-
-
-
-
-
     });
-
-
      let alturaActual = catalogo.scrollHeight;
 
     if (alturaActual > alturaMaxima) {
         alturaMaxima = alturaActual;
     }
-
-    catalogo.style.minHeight = alturaMaxima + "px";
-
-
-
-    
+    catalogo.style.minHeight = alturaMaxima + "px";   
 }
 
 
@@ -254,7 +241,7 @@ selectorEditar.addEventListener("change",()=>{
 
     titulo.value = juego.titulo;
     generoNuevo.value = juego.genero;
-    descripcion.value = juego.descripcion;
+    descripcion.value = juego.plataforma;
     anio.value = juego.anio;
     precio.value = juego.precio;
 
