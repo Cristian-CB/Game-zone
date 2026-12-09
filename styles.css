@@ -229,9 +229,12 @@ header svg {
     font-weight: bold;
 }
 
-.info .titulito {margin-top: 0; margin-bottom: 10px;}
+.info .titulito {margin-top: 0; margin-bottom: 0px;}
 
-.info .details {font-size: smaller; color: lightgray;}
+.info .details {
+    font-size: smaller; color: lightgray; line-height: 20px;
+    margin-top: 0; margin-bottom: 0px;
+}
 
 .info .info2 {
     display: flex;

@@ -151,11 +151,19 @@ async function cargarJuegos() {
 cargarJuegos()
 
 function mostrarGeneros(lista){
-    lista.forEach(juego => {
+
+    let generos = [];
+    lista.forEach(j => {
+        if(!generos.includes(j.genero)){
+            generos.push(j.genero);
+        }}
+    )
+
+    generos.forEach(genero => {
         console.log("holaa");
         const opcion = document.createElement("option")
-        opcion.value=juego.genero
-        opcion.textContent=juego.genero
+        opcion.value=genero
+        opcion.textContent=genero
         selector.appendChild(opcion)
     });
 }
