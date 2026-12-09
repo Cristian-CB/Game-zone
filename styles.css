@@ -197,7 +197,9 @@ header svg {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     min-height: 600px;
+    max-height: 600px;
 }
+
 #catalogo .tarjeta {
     width: 100%;
     box-sizing: border-box;

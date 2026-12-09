@@ -1,5 +1,3 @@
-
-
 //botones primer modal -- juego nuevo
 const btnN = document.getElementById("btnN") 
 const modal = document.getElementById("modal")
@@ -18,23 +16,15 @@ const selectQuitarJuego = document.getElementById("selectQuitarJuego")
 
 
 //tercer modal editar
-
 const divEditar = document.getElementById("div-selector-editar")
 const selectorEditar = document.getElementById("selector-editar")
-
-
-
-
-
+const editar = document.getElementById("editar")
 
 
 
 const catalogo = document.getElementById("catalogo");
 const buscador = document.getElementById("buscador")
 const selector = document.getElementById("genero")
-
-
-
 
 
 
@@ -49,15 +39,10 @@ const anio = document.getElementById("ano");
 const precio = document.getElementById("precio")
 const imagen = document.getElementById("imagen")
 
-//tercer modal
-const editar = document.getElementById("editar")
+
 
 
 let lista = []
-
-
-
-
 
 
 
@@ -69,16 +54,12 @@ function filtrarJuegos() {
 
     const filtradas = lista.filter(juego => {
 
-        return juego.titulo.toLowerCase().includes(texto) && (textoSelector === "" 
-            || textoSelector === juego.genero.toLowerCase());
+        return juego.titulo.toLowerCase().includes(texto) && 
+            (textoSelector === "" || textoSelector === juego.genero.toLowerCase());
 
     });
     mostrarJuegos(filtradas);
-     
 }
-
-
-
 
 
 
@@ -110,12 +91,12 @@ function mostrarJuegos(juegoss) {
             </article>
         `;
     });
-     let alturaActual = catalogo.scrollHeight;
+    /*  let alturaActual = catalogo.scrollHeight;
 
     if (alturaActual > alturaMaxima) {
         alturaMaxima = alturaActual;
     }
-    catalogo.style.minHeight = alturaMaxima + "px";   
+    catalogo.style.minHeight = alturaMaxima + "px";    */
 }
 
 
