@@ -45,8 +45,6 @@ const imagen = document.getElementById("imagen")
 let lista = []
 
 
-
-
 function filtrarJuegos() {
 
     const texto = buscador.value.toLowerCase();
@@ -101,16 +99,7 @@ function mostrarJuegos(juegoss) {
 
 
 
-
-
-
-
-
-
-
 // obtener juegos
-
-
 async function cargarJuegos() {
     try {
         const respuesta = await fetch("/videojuegos");
@@ -128,8 +117,9 @@ async function cargarJuegos() {
         console.log("Ha ocurrido un error:", error);
     }
 }
-
 cargarJuegos()
+
+
 
 function mostrarGeneros(lista){
 
@@ -167,10 +157,10 @@ quitarJuego.addEventListener("click",()=>{
 })
 
 
-
 cancelarQuitarJuego.addEventListener("click",()=>{
     divQuitarJuego.style.display="none"
 })
+
 
 formQuitarJuego.addEventListener("submit", (evento) => {
     evento.preventDefault();
@@ -194,8 +184,6 @@ formQuitarJuego.addEventListener("submit", (evento) => {
 
 
 
-
-
 btnN.addEventListener("click",()=>{    // click al boton btnN hace esta funcion
     modal.style.display = "flex"; //cambia en el css de none a flex
 })
@@ -210,19 +198,10 @@ selector.addEventListener("change",filtrarJuegos)
 
 
 
-
-
-
-
-
-
 //Tercer modal editar
-
 editar.addEventListener("click", ()=>{
 
     divEditar.style.display="flex"
-    
-    
     
     
     lista.forEach(juego=>{
@@ -230,15 +209,12 @@ editar.addEventListener("click", ()=>{
         opcion.value = juego.titulo
         opcion.textContent = juego.titulo
         selectorEditar.appendChild(opcion)
-
     })
-
-   
 })
 
 
-let juegoEditando = null
 
+let juegoEditando = null
 selectorEditar.addEventListener("change",()=>{
 
 
@@ -258,17 +234,12 @@ selectorEditar.addEventListener("change",()=>{
     pModal.textContent="Completa los datos para editar un juego del catálogo de esta sesión."
     
     juegoEditando=juego
-
-
 })
+
 
 
 let nuevoJuego;
 formulario.addEventListener("submit", (event) => {
-
-
-
-
 
     event.preventDefault();
     /*imagen.value devuelve la ruta falsa del archivo, no la imagen.
@@ -289,10 +260,7 @@ formulario.addEventListener("submit", (event) => {
     lista.push(nuevoJuego);
 
 
-
-
-
-}else {
+} else {
 
     juegoEditando.titulo = titulo.value;
     juegoEditando.genero = generoNuevo.value;
@@ -303,25 +271,18 @@ formulario.addEventListener("submit", (event) => {
     if (imagen.files[0]) {
         juegoEditando.imagen = URL.createObjectURL(imagen.files[0]);
     }
-
 }
-
-
-
-
-
-
-
-
 
 
     //comprueba si ese genero existe 
     //array.from convierte en un array las opciones del selector
     //el for each para q revise todos los generos
-    lista.forEach(juego=>{ existe =  Array.from(selector.options).some(opcion => {
+    lista.forEach( juego => { existe =  Array.from(selector.options).some(opcion => {
     return opcion.value.toLowerCase() === juego.genero.toLowerCase();})
    
 });
+
+
 
 if (!existe) {
 
@@ -332,8 +293,9 @@ if (!existe) {
     opcion.textContent = nuevoJuego.genero;
 
     selector.appendChild(opcion);
-
 }
+
+
 mostrarJuegos(lista)
 filtrarJuegos()
 formulario.reset()
@@ -349,5 +311,3 @@ pModal.textContent = "Completa los datos para añadir un juego al catálogo de e
 
 
 });
-
-
