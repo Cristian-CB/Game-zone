@@ -58,6 +58,10 @@ let lista = []
 
 
 
+
+
+
+
 function filtrarJuegos() {
 
     const texto = buscador.value.toLowerCase();
@@ -137,6 +141,7 @@ async function cargarJuegos() {
         lista = await respuesta.json();
         console.log(lista);
         mostrarJuegos(lista);
+        mostrarGeneros(lista)
 
     } catch (error) {
         console.log("Ha ocurrido un error:", error);
@@ -144,6 +149,17 @@ async function cargarJuegos() {
 }
 
 cargarJuegos()
+
+function mostrarGeneros(lista){
+    lista.forEach(juego => {
+        console.log("holaa");
+        const opcion = document.createElement("option")
+        opcion.value=juego.genero
+        opcion.textContent=juego.genero
+        selector.appendChild(opcion)
+    });
+}
+
 
 
 // modal quitar juego

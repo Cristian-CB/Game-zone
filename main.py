@@ -89,7 +89,8 @@ juegos = [
         "precio": 20,
         "anio": 2018,
         "genero": "Acción"
-    }
+    },
+   
 ]
 
 
