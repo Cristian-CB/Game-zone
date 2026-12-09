@@ -241,7 +241,7 @@ selectorEditar.addEventListener("change",()=>{
 
     titulo.value = juego.titulo;
     generoNuevo.value = juego.genero;
-    descripcion.value = juego.plataforma;
+    descripcion.value = juego.descripcion;
     anio.value = juego.anio;
     precio.value = juego.precio;
 
@@ -258,7 +258,7 @@ selectorEditar.addEventListener("change",()=>{
 })
 
 
-
+let nuevoJuego;
 formulario.addEventListener("submit", (event) => {
 
 
@@ -272,7 +272,7 @@ formulario.addEventListener("submit", (event) => {
 
     if (juegoEditando === null){
 
-    const nuevoJuego = {
+    nuevoJuego = {
         imagen:  URL.createObjectURL(imagen.files[0]),    
         titulo: titulo.value,
         genero: generoNuevo.value,
@@ -320,6 +320,7 @@ formulario.addEventListener("submit", (event) => {
 
 if (!existe) {
 
+    console.log(nuevoJuego.genero)
     const opcion = document.createElement("option");
 
     opcion.value = nuevoJuego.genero;
@@ -344,8 +345,4 @@ pModal.textContent = "Completa los datos para añadir un juego al catálogo de e
 
 });
 
-
-window.addEventListener("scroll", () => {
-    console.log("Scroll:", window.scrollY);
-});
 
