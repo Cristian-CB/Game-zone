@@ -83,7 +83,7 @@ function mostrarJuegos(juegoss) {
                     <h3 class='titulito'>${juego.titulo}</h3>
                     <div class='info2'>
                     <p class='details'>${juego.descripcion} · ${juego.anio}</p>
-                    <p class='capsule'>${juego.precio}€</p>
+                    <p class='capsule'>${juego.precio === 0 ? "Gratis" : juego.precio+"€"}</p>
                     </div>
                 </div>
             </article>
@@ -131,7 +131,6 @@ function mostrarGeneros(lista){
     )
 
     generos.forEach(genero => {
-        console.log("holaa");
         const opcion = document.createElement("option")
         opcion.value=genero
         opcion.textContent=genero
