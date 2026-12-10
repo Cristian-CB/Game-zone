@@ -61,7 +61,6 @@ function filtrarJuegos() {
 
 
 
-let alturaMaxima = 0;
 console.log(catalogo);
 //mostrar juegos
 function mostrarJuegos(juegoss) {
@@ -89,12 +88,7 @@ function mostrarJuegos(juegoss) {
             </article>
         `;
     });
-    /*  let alturaActual = catalogo.scrollHeight;
-
-    if (alturaActual > alturaMaxima) {
-        alturaMaxima = alturaActual;
-    }
-    catalogo.style.minHeight = alturaMaxima + "px";    */
+  
 }
 
 
@@ -105,7 +99,7 @@ async function cargarJuegos() {
         const respuesta = await fetch("/videojuegos");
 
         if (!respuesta.ok) {
-            throw new Error("Error al cargar los videojuegos");
+            throw new Error("Error al cargar los videojuegos.");
         }
 
         lista = await respuesta.json();
@@ -114,7 +108,7 @@ async function cargarJuegos() {
         mostrarGeneros(lista)
 
     } catch (error) {
-        console.log("Ha ocurrido un error:", error);
+        console.log("Ha ocurrido un error: ", error);
     }
 }
 cargarJuegos()
@@ -188,6 +182,8 @@ btnN.addEventListener("click",()=>{    // click al boton btnN hace esta funcion
 })
 cerrar .addEventListener("click",() => {
     modal.style.display ="none"   //cambia en el css de flex a none
+    console.log("asdfasdf");
+    
 })
 
 
