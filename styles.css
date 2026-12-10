@@ -1,4 +1,4 @@
-body{
+body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: #0F0A15;
     color: white;
@@ -174,21 +174,11 @@ header svg {
     font-weight: bold;
 }
 
-
-
-
-
-
-
-
-
-
 .tituloHeader {
     display: flex;
     align-items: center;
     gap: 10px;
 }
-
 
 #catalogo {
     width: 100%;
@@ -247,9 +237,6 @@ header svg {
 }
 
 /* css modal super basico */
-
-
-
 .modal{
     display: none;  /* ocultar el modal al entrar a la pagina  */
     position: fixed;
@@ -261,12 +248,14 @@ header svg {
     align-items: center;
     z-index: 1000;
 }
+
 .modalContenido{
     background-color: #1c1527;
     padding: 25px;
     border: 1px solid #2f273d;
     border-radius: 10px;
 }
+
 /* modal quitar juego */
 .divQuitarJuego {
      display: none;
@@ -280,6 +269,7 @@ header svg {
      z-index: 100000;
 
 }
+
 .modalQuitarContenido{
     background-color: #1c1527;
     padding: 25px;
@@ -287,17 +277,14 @@ header svg {
     border-radius: 10px;
 
 }
-#formQuitarJuego #selectQuitarJuego{
-    width: 100%;
-   
-    
-}
-#formQuitarJuego .botoness{
+
+#formQuitarJuego #selectQuitarJuego {width: 100%;}
+
+#formQuitarJuego .botoness {
     display: flex;
     justify-content: flex-end;
     gap: 15px;
     margin: 10px;
-  
 }
 
 .modalContenido input, 
@@ -309,8 +296,6 @@ header svg {
     width: 90%;
 }
 
-
-
 /* Modal editar    */
 .modalContenido1{
     width: 300px;
@@ -320,12 +305,9 @@ header svg {
     margin: 0;
     border: 1px solid #2f273d;
     border-radius: 10px;
-
-
-
 }
-.div-selector-editar {
 
+.div-selector-editar {
     display: none;  /* ocultar el modal al entrar a la pagina  */
     position: fixed;
     top: 0;
@@ -335,14 +317,7 @@ header svg {
     align-items: center;
     justify-content: center;
     z-index: 1000;
-
-
 }
-
-
-
-
-
 
 input:hover, select:hover {
     box-shadow: 0px 0px 10px #D3BAFF;
@@ -363,10 +338,7 @@ input:hover, select:hover {
 
 .buttons {display: flex; justify-content: end; gap: 10px;}
 
-
 /* css modal super basico quitar juego */
-
-
 .divQuitarJuego{
     display: none;
     position: fixed;
@@ -378,16 +350,21 @@ input:hover, select:hover {
     align-items: center;
 }
 
-
+/* RESPONSIVE */
 @media (max-width: 768px) {
 
-    body {
-        width: 95%;
-    }
+    body {width: 95%;}
 
+    #catalogo {grid-template-columns: 1fr;}
+
+    #catalogo .tarjeta {
+        width: 70%;
+        margin: 5px auto;
+    }
 }
 
 @media (max-width: 768px) {
+
     .barraDeBusqueda {
         display: flex;
         flex-direction: column;
@@ -399,19 +376,5 @@ input:hover, select:hover {
     .barraDeBusqueda button {
         width: 100%;
         box-sizing: border-box;
-    }
-}
-@media (max-width: 768px) {
-    body {
-        width: 95%;
-    }
-
-    #catalogo {
-        grid-template-columns: 1fr;
-    }
-
-    #catalogo .tarjeta {
-        width: 70%;
-        margin: 5px auto;
     }
 }

@@ -23,17 +23,10 @@
             <a href="#barraDeBusqueda">Buscador</a>
             <a href="#catalogo">Catálogo</a>
          </nav>
-
-
-
-
         </div>
-        
-
-
-        
         <hr class="linea" />
       </header>
+
 
     <!-- Banner de bienvenida al usuario -->
     <section class="banner">
@@ -48,6 +41,7 @@
         Explorar catálogo ↓
       </a>
     </section>
+
 
     <!-- Modal nuevo juego -->
     <div class="modal" id="modal">
@@ -96,6 +90,7 @@
       </div>
     </div>
 
+
     <main>
         <!-- Barra de búsqueda -->
         <section class="barraDeBusqueda" id="barraDeBusqueda">
@@ -103,6 +98,7 @@
                 <h2>Buscar juegos</h2>
 
                 <div class="buscar">
+
                     <div class="campo">
                         <label for="buscador">Titulo</label>
                         <input
@@ -118,11 +114,12 @@
                         <label for="genero">Género</label>
                         <select class="s-genero" id="genero" required>
                             <option value="">Selecciona un género</option>
-                            
                         </select>
                     </div>
+
                 </div>
             </div>
+
 
             <div class="gestion">
                 <h2>Gestionar catálogo</h2>
@@ -135,32 +132,23 @@
             </div>
         </section>
 
+
         <!-- modal editar -->
-
-
         <div class = "div-selector-editar" id = "div-selector-editar">
           <div class="modalContenido1">
-          <h2>Editar videojuego</h2>
-          <p>Juego que quieres editar</p>
-          <select name="" id="selector-editar">
-            <option value="">Seleciona un juego</option>
-
-
-          </select>
+            <h2>Editar videojuego</h2>
+            <p>Juego que quieres editar</p>
+            <select name="" id="selector-editar">
+              <option value="">Seleciona un juego</option>
+            </select>
+          </div>
         </div>
-
-        </div>
-
-
-
-
-
-
 
 
         <!-- Modal quitar juego -->
         <div id="divQuitarJuego" class="divQuitarJuego">
           <div class="modalQuitarContenido">
+
           <div class="texto">
             <h2 style="font-weight: bolder;">Quitar videojuego</h3>
             <p class="smaller">
@@ -168,8 +156,8 @@
               sesión.
             </p>
           </div>
+
           <form action="" id="formQuitarJuego">
-            
             <select name="" id="selectQuitarJuego" required></select>
             <div class="botoness">
               <button id="cancelarQuitar" class="outline-b">Cancelar</button>
@@ -180,6 +168,7 @@
           </div>
         </div>
 
+        
         <!-- Aquí aparecen los juegos -->
         <div id="catalogo"></div>
     </main>
