@@ -54,7 +54,6 @@ function filtrarJuegos() {
 
         return juego.titulo.toLowerCase().includes(texto) && 
             (textoSelector === "" || textoSelector === juego.genero.toLowerCase());
-
     });
     mostrarJuegos(filtradas);
 }
@@ -181,9 +180,7 @@ btnN.addEventListener("click",()=>{    // click al boton btnN hace esta funcion
     modal.style.display = "flex"; //cambia en el css de none a flex
 })
 cerrar .addEventListener("click",() => {
-    modal.style.display ="none"   //cambia en el css de flex a none
-    console.log("asdfasdf");
-    
+    modal.style.display ="none"   //cambia en el css de flex a none   
 })
 
 
