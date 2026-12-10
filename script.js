@@ -1,35 +1,35 @@
 //botones primer modal -- juego nuevo
-const btnN = document.getElementById("btnN") 
-const modal = document.getElementById("modal")
-const cerrar = document.getElementById("cancelar")
-const enviar = document.getElementById("enviar")
+const btnN = document.getElementById("btnN") //boton nuevo juego
+const modal = document.getElementById("modal") // para abrir el modal de nuevo juego
+const cerrar = document.getElementById("cancelar") // boton cancelar dentro del modal
+const enviar = document.getElementById("enviar")// boton anadir juego
 
 
 
 const botonQuitarJuego = document.getElementById("quitarJuego") //boton
-const divQuitarJuego = document.getElementById("divQuitarJuego") //formulario
-const formQuitarJuego = document.getElementById("formQuitarJuego") //formulario
-const botonCancelarModalQuitarJuego = document.getElementById("cancelarQuitar")
-const retirar = document.getElementById("retirar")
-const selectorQuitarJuego = document.getElementById("selectQuitarJuego")
+const divQuitarJuego = document.getElementById("divQuitarJuego") //modal quitar juego
+const formQuitarJuego = document.getElementById("formQuitarJuego") //formulario quitar juego
+const botonCancelarModalQuitarJuego = document.getElementById("cancelarQuitar") // boton cancelar de formulario quitar juego
+const retirar = document.getElementById("retirar") // boton retirar juego de formulario quitar juego
+const selectorQuitarJuego = document.getElementById("selectQuitarJuego") // selector del formulario quitar juegos
 
 
 
 //tercer modal editar
-const divEditar = document.getElementById("div-selector-editar")
-const selectorEditar = document.getElementById("selector-editar")
-const editar = document.getElementById("editar")
+const editar = document.getElementById("editar") // boton para abrir modal editar 1  
+const divEditar = document.getElementById("div-selector-editar") // modal 1 editar juego
+const selectorEditar = document.getElementById("selector-editar") // selector del modal 1 de editar
 
 
 
-const catalogo = document.getElementById("catalogo");
-const buscador = document.getElementById("buscador")
-const selector = document.getElementById("genero")
+const catalogo = document.getElementById("catalogo"); // div donde va el catalogo
+const buscador = document.getElementById("buscador") // barra de busqueda
+const selector = document.getElementById("genero") // selector generos
 
 
 
-// datos formulario modal anadir juego
-const pModal = document.getElementById("p-modal")
+// datos formulario del modal anadir juego y editar 
+const pModal = document.getElementById("p-modal") // para cambiar el texto segun el modal (editar/anadir)
 const tituloModal = document.getElementById("tituloModal")
 const formulario = document.getElementById("formulario");
 const titulo = document.getElementById("titulo");
@@ -42,9 +42,11 @@ const imagen = document.getElementById("imagen")
 
 
 
-let lista = []
+
+let lista = [] //array donde se guardan los juegos
 
 
+//funcion que filtra juegos por q y selector 
 function filtrarJuegos() {
 
     const texto = buscador.value.toLowerCase();
@@ -61,18 +63,19 @@ function filtrarJuegos() {
 
 
 console.log(catalogo);
-//mostrar juegos
+//mostrar juegos de forma dinamica 
 function mostrarJuegos(juegoss) {
     
     catalogo.innerHTML = "";
-
+    // no hay juegos 
     if (juegoss.length === 0) {
+
         catalogo.innerHTML = "<p>No se encontraron videojuegos.</p>";
         return;
     }
-    
+    // pintar juegos de forma dinamica 
     juegoss.forEach(juego => {
-
+        //anadir contenido a catalogo
          catalogo.innerHTML += `
             <article class='tarjeta'>
                 <img src='${juego.imagen}' alt='${juego.titulo}'>
@@ -92,37 +95,45 @@ function mostrarJuegos(juegoss) {
 
 
 
-// obtener juegos
+// obtener juegos enviando una peticion a nuestro servidor (main.py)
 async function cargarJuegos() {
     try {
+        //petición HTTP al servidor para obtener información del endpoint
+        //await espera respuesta 
+
         const respuesta = await fetch("/videojuegos");
 
         if (!respuesta.ok) {
             throw new Error("Error al cargar los videojuegos.");
         }
-
+        //espera a q le llegue respuesta 
         lista = await respuesta.json();
         console.log(lista);
         mostrarJuegos(lista);
         mostrarGeneros(lista)
-
+//error del servidor 
     } catch (error) {
+        //mensaje de error
         console.log("Ha ocurrido un error: ", error);
     }
 }
 cargarJuegos()
 
 
-
+// mostrar generos de forma dinamica 
 function mostrarGeneros(lista){
 
-    let generos = [];
+
+    let generos = []; //array donde se guardan generos solo !repetidos 
     lista.forEach(j => {
         if(!generos.includes(j.genero)){
             generos.push(j.genero);
         }}
     )
+    //recorre la lista comprobando que ese genero no este en la lista utilizando un includes 
+    // si no esta ese genero en el array lo anade 
 
+    //pintar los generos !repetidos en el selector genero
     generos.forEach(genero => {
         const opcion = document.createElement("option")
         opcion.value=genero
@@ -139,9 +150,12 @@ function mostrarGeneros(lista){
 //funciones para eventos
 
 function cerrarModal(modal){
-
-
+//cambiar el estilo display para hacer desaparecer los modales 
 modal.style.display="none"
+}
+function abrirModal(modal){
+//cambiar el estilo display para hacer aparecer los modales
+modal.style.display="flex"
 
 }
 
@@ -151,6 +165,8 @@ modal.style.display="none"
 
 
 // modal quitar juego
+
+//cuando le das al boton quitar juego se activa este evento,cargando todos los titulos de los juegos en el selector 
 botonQuitarJuego.addEventListener("click",()=>{
      selectorQuitarJuego.innerHTML = "";
     
@@ -161,51 +177,57 @@ botonQuitarJuego.addEventListener("click",()=>{
         opcionQuitarJuego.textContent= juego.titulo
         selectorQuitarJuego.appendChild(opcionQuitarJuego)
     })
-    divQuitarJuego.style.display="flex"
+    abrirModal(divQuitarJuego)
+    // abro el modal despues de cargar el selector
 })
 
 
 
 
-
+// boton cancelar --> modal quitar juego
 botonCancelarModalQuitarJuego.addEventListener("click",()=>{
     
-    divQuitarJuego.style.display="none"
+    cerrarModal(divQuitarJuego)
+    // modal desaparece
 })
 
 
+// evento que se activa al presionar boton retirar juego --> modal quitar juego
 formQuitarJuego.addEventListener("submit", (evento) => {
     evento.preventDefault();
+    //evitar recarga
 
-    const borrar = selectorQuitarJuego.value;
+    const borrar = selectorQuitarJuego.value; // guarda opcion seleccionada 
 
     console.log("Juego seleccionado:", borrar);
     console.log("Lista:", lista);
 
-    const indice = lista.findIndex((juego) => juego.titulo === borrar);
+    const indice = lista.findIndex((juego) => juego.titulo === borrar); //busca el indice de la opcion en el array
 
-    console.log("Índice encontrado:", indice);
+    
 
-    if (indice !== -1) {
-        lista.splice(indice, 1);
+    if (indice !== -1) { //comprobacion de si existe (no haria falta )
+        lista.splice(indice, 1); // borra del array
     }
 
-    divQuitarJuego.style.display = "none";
+    cerrarModal(divQuitarJuego)
     filtrarJuegos();
 });
 
 
-
-btnN.addEventListener("click",()=>{    // click al boton btnN hace esta funcion
-    modal.style.display = "flex"; //cambia en el css de none a flex
+// eventos de cerrar modal anadir juegos
+btnN.addEventListener("click",()=>{    // click al boton anadir juego 
+   abrirModal(modal) 
 })
 cerrar .addEventListener("click",() => {
-    modal.style.display ="none"   //cambia en el css de flex a none   
+   cerrarModal(modal)    
 })
 
 
-
+// evento para filtrar cuando "escucha" un input llama a la funcion filtrar juegos
 buscador.addEventListener("input", filtrarJuegos)
+
+// evento para filtrar cuando "escucha" un cambio de opcion llama a la funcion filtrar juegos
 selector.addEventListener("change",filtrarJuegos)
 
 
