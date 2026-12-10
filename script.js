@@ -6,12 +6,12 @@ const enviar = document.getElementById("enviar")
 
 
 
-const quitarJuego = document.getElementById("quitarJuego") //boton
+const botonQuitarJuego = document.getElementById("quitarJuego") //boton
 const divQuitarJuego = document.getElementById("divQuitarJuego") //formulario
 const formQuitarJuego = document.getElementById("formQuitarJuego") //formulario
-const cancelarQuitarJuego = document.getElementById("cancelarQuitar")
+const botonCancelarModalQuitarJuego = document.getElementById("cancelarQuitar")
 const retirar = document.getElementById("retirar")
-const selectQuitarJuego = document.getElementById("selectQuitarJuego")
+const selectorQuitarJuego = document.getElementById("selectQuitarJuego")
 
 
 
@@ -133,23 +133,43 @@ function mostrarGeneros(lista){
 
 
 
+
+
+
+//funciones para eventos
+
+function cerrarModal(modal){
+
+
+modal.style.display="none"
+
+}
+
+
+
+//Eventos 
+
+
 // modal quitar juego
-quitarJuego.addEventListener("click",()=>{
-     selectQuitarJuego.innerHTML = "";
+botonQuitarJuego.addEventListener("click",()=>{
+     selectorQuitarJuego.innerHTML = "";
     
     lista.forEach(juego=>{
         
         const opcionQuitarJuego = document.createElement("option")
         opcionQuitarJuego.value = juego.titulo
         opcionQuitarJuego.textContent= juego.titulo
-        selectQuitarJuego.appendChild(opcionQuitarJuego)
-        console.log(juego)
+        selectorQuitarJuego.appendChild(opcionQuitarJuego)
     })
     divQuitarJuego.style.display="flex"
 })
 
 
-cancelarQuitarJuego.addEventListener("click",()=>{
+
+
+
+botonCancelarModalQuitarJuego.addEventListener("click",()=>{
+    
     divQuitarJuego.style.display="none"
 })
 
@@ -157,7 +177,7 @@ cancelarQuitarJuego.addEventListener("click",()=>{
 formQuitarJuego.addEventListener("submit", (evento) => {
     evento.preventDefault();
 
-    const borrar = selectQuitarJuego.value;
+    const borrar = selectorQuitarJuego.value;
 
     console.log("Juego seleccionado:", borrar);
     console.log("Lista:", lista);
