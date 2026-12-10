@@ -1,22 +1,25 @@
+
 from pathlib import Path
 from fastapi import FastAPI
-from fastapi.staticfiles import StaticFiles ## para leer archivos estaticos (img/jpg)
-from fastapi.responses import FileResponse ## para devolver archivos
+from fastapi.staticfiles import StaticFiles # para leer archivos estaticos (img/jpg)
+from fastapi.responses import FileResponse # para devolver archivos
 
-app=FastAPI()
+app=FastAPI() # crea la aplicacion de FastAPI
 
 BASE_DIR = Path(__file__).resolve().parent ## obtiene la carpeta donde está main.py
 
+# permite acceder a las imagenes de la carpeta img desde el navegador
 app.mount("/img", StaticFiles(directory=BASE_DIR / "img"), name="img")
 
+# array que contiene todos los videojuegos con sus datos
 juegos = [
     {
-        "imagen": "img/overwatch2.jpg",
-        "titulo": "Overwatch 2",
-        "descripcion": "Combates por equipos con personajes únicos",
-        "precio": 0,
-        "anio": 2022,
-        "genero": "Shooter"
+        "imagen": "img/overwatch2.jpg", # ruta de la imagen
+        "titulo": "Overwatch 2", # nombre del videojuego
+        "descripcion": "Combates por equipos con personajes únicos", # descripcion
+        "precio": 0, # precio del juego
+        "anio": 2022, # año de lanzamiento
+        "genero": "Shooter" # genero del videojuego
     },
     {
         "imagen": "img/fortnite.jpg",
@@ -142,17 +145,24 @@ juegos = [
 ]
 
 
+# ENDPOINTS
 
+# ruta principal que devuelve el archivo HTML
 @app.get("/")
 def inicio():
-    return FileResponse(BASE_DIR / "index.html")
+    return FileResponse(BASE_DIR / "index.html") # devuelve el index.html
+
+# ruta para devolver los estilos CSS
 @app.get("/styles.css")
 def devolverEstilos():
-    return FileResponse(BASE_DIR / "styles.css")
+    return FileResponse(BASE_DIR / "styles.css") # devuelve el archivo CSS
+
+# ruta para devolver el archivo JavaScript
 @app.get("/script.js")
 def devolverScript():
-    return FileResponse(BASE_DIR / "script.js")
+    return FileResponse(BASE_DIR / "script.js") # devuelve el archivo JS
+
+# ruta para obtener la lista de videojuegos
 @app.get("/videojuegos")
 def devolverJuegos():
-    return juegos
-
+    return juegos # devuelve la lista de juegos en formato JSON

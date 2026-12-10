@@ -233,11 +233,14 @@ selector.addEventListener("change",filtrarJuegos)
 
 
 //Tercer modal editar
+
+// evento que se activa cuando clickas en el boton editar 
+
 editar.addEventListener("click", ()=>{
 
-    divEditar.style.display="flex"
+    abrirModal(divEditar) // te abre un div con un selector
     
-    
+    //Te genera las opciones ("titulos") dinamicamente 
     lista.forEach(juego=>{
         const opcion = document.createElement("option")
         opcion.value = juego.titulo
@@ -249,39 +252,66 @@ editar.addEventListener("click", ()=>{
 
 
 let juegoEditando = null
+//evento que se actica ,si se cambia la opcion del selector
 selectorEditar.addEventListener("change",()=>{
 
 
     const juego = lista.find(juego => { return juego.titulo === selectorEditar.value })
-
+    // devuelve el primer juego que cumpla la condicion(que el juego del titulo sea igual al valor del selector)
     titulo.value = juego.titulo;
     generoNuevo.value = juego.genero;
     descripcion.value = juego.descripcion;
     anio.value = juego.anio;
     precio.value = juego.precio;
+    //mostrar los datos del juego que va editar 
 
-    divEditar.style.display="none"
-    modal.style.display = "flex"
-    tituloModal.value = "Editar videojuego"
+    cerrarModal(divEditar)
+    abrirModal(modal)
+
+    //para aprovechar mi modal de crear juego y no crear otro desde 0 , reutilizo el html y cambio los valores del h2("titulo"),p("descripcion") y del sumbit
+
+    tituloModal.value = "Editar videojuego" 
     tituloModal.textContent = "Editar videojuego"
     enviar.textContent="Editar videojuego"
     pModal.textContent="Completa los datos para editar un juego del catálogo de esta sesión."
     
     juegoEditando=juego
+    // guardo el juego q edito en una variable global para poder llevarlo al evento de crear juego y asi reutilizar codigo
+
 })
 
 
 
+//funcion para verificar formulario si un dato esta vacio devuelve false 
+function verificarFormulario() {
+if(
+imagen.files[0] &&
+    titulo.value.trim() &&
+    generoNuevo.value.trim() &&
+    descripcion.value.trim() &&
+    anio.value.trim() &&
+    precio.value.trim())
+    {return true}
+    {return false}
+}
+
+
 let nuevoJuego;
 formulario.addEventListener("submit", (event) => {
-
+    //evito la recarga
     event.preventDefault();
     /*imagen.value devuelve la ruta falsa del archivo, no la imagen.
     imagen.files[0] obtiene el archivo seleccionado.
     URL.createObjectURL() crea una dirección para poder mostrarlo en un <img>.*/
 
-    if (juegoEditando === null){
 
+
+// si mi variable es null, significa que no ha pasado por mi evento de editar, por lo tanto queremos crear un nuevo juego
+if (juegoEditando === null){
+//creamos un nuevo juego, le damos los valores del formulario
+// aunque en el html tengamos required --> verificamos los datos del formulario
+
+        if (verificarFormulario()) {
     nuevoJuego = {
         imagen:  URL.createObjectURL(imagen.files[0]),    
         titulo: titulo.value,
@@ -291,11 +321,19 @@ formulario.addEventListener("submit", (event) => {
         precio : precio.value
     };
 
-    lista.push(nuevoJuego);
+    lista.push(nuevoJuego);}
 
+    {console.log("vacio");}
 
+// si juego editado no es null eso es que vamos a editar 
 } else {
 
+
+    
+
+    if(verificarFormulario()){
+
+        //editamos el juego con los datos del formulario
     juegoEditando.titulo = titulo.value;
     juegoEditando.genero = generoNuevo.value;
     juegoEditando.descripcion = descripcion.value;
@@ -305,19 +343,24 @@ formulario.addEventListener("submit", (event) => {
     if (imagen.files[0]) {
         juegoEditando.imagen = URL.createObjectURL(imagen.files[0]);
     }
+    }
+    {console.log("faltan datos ");}
 }
 
+    //tanto para si editas o creas
 
     //comprueba si ese genero existe 
     //array.from convierte en un array las opciones del selector
-    //el for each para q revise todos los generos
+    //el forEach para q revise el genero de  todos los juegos
+    //el some comprueba si al menos un elemento del array cumple una condición.
     lista.forEach( juego => { existe =  Array.from(selector.options).some(opcion => {
     return opcion.value.toLowerCase() === juego.genero.toLowerCase();})
-   
 });
 
 
 
+
+// si no existe lo anadimos al selector
 if (!existe) {
 
     console.log(nuevoJuego.genero)
@@ -329,11 +372,10 @@ if (!existe) {
     selector.appendChild(opcion);
 }
 
-
-mostrarJuegos(lista)
+//filtro y muestro
 filtrarJuegos()
-formulario.reset()
-modal.style.display="none"
+formulario.reset() //reseteo el formulario
+cerrarModal(modal)
 juegoEditando = null
 
 

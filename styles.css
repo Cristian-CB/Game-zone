@@ -1,3 +1,4 @@
+/* afecta a todo el body */
 body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: #0F0A15;
@@ -7,33 +8,40 @@ body {
 }
 
 /*Estilos header */
+
+/* Contenedor principal del header */
 .contenedor {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+    display: flex; /* activa flexbox */
+    flex-wrap: wrap; /* permite que los elementos bajen si no caben */
+    flex-direction: row; /* coloca los elementos en horizontal */
+    align-items: center; /* centra los elementos verticalmente */
+    justify-content: space-between; /* separa los elementos (-x-------x-) de lado a lado */
     margin: 10px;
 }
 
+/* a's del navegador en el header */
 .nav a {
-    text-decoration: none;
+    text-decoration: none; /* quita el subrayado (en este caso) */
     color: #bea3ec99;
     margin: 5px;
     padding: 9px;
 }
 
+/* efecto al pasar el raton por encima (cambio de color) */
 .nav a:hover {
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease; /* transicion suave */
     border-radius: 10px;
     background-color: rgba(55, 4, 94, 0.163);
     border: none;
 }
 
-header {margin-top: 15px !important;}
+/* margen superior del header */
+header {margin-top: 15px !important; }
 
+/* Titulo de la cabecera */
 .tituloHeader {font-size: 20px; margin: 20px;}
 
+/* linea que separa el header del resto */
 .linea {
  margin: -5px 0 0 0 !important ; 
  border: none;
@@ -41,10 +49,12 @@ header {margin-top: 15px !important;}
  background-color: #2B233A ;
  width: 100%;
 }
+/* margin negativo para que suba un poco la linea */
 
+/* estilos de los botones */
 button, .botonn {
     border: none;
-    width: fit-content;
+    width: fit-content; /* el ancho se adapta al contenido */
     padding: 15px;
     color: #0F0A15;
     background-color: #BF9AFF;
@@ -53,26 +63,34 @@ button, .botonn {
     font-weight: bold;
 }
 
+/* cambio de color al pasar el raton */
 button:hover, .botonn:hover {background-color: #d2bbf8;}
 
+/* boton que ocupa todo el ancho (btn-Nuevo juego) */
 .botonn-long {width: 100%; padding: 10px;}
 
+/* contenedor de botones "secundarios" (quitar juego ,editar)  */
+/* esto es un div que contiene a botones !! */
 .btnSecs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; /* dos columnas iguales (x-x) */
     justify-content: space-between;
     gap: 10px;
 }
 
+/* botones dentro del contenedor de botones secundarios */
 .btnSecs button {margin: 10px auto; width: 90%;}
 
+/* Botones con borde */
 .outline-b {
     background-color: #1c1527; color: #d3d3d3b6;
     border: 1px solid #d3d3d3b6;
 }
 
+/* Efecto al pasar el raton */
 .outline-b:hover {background-color: #2B233A;}
 
+/* icono del header (icono)*/
 header svg {
     width: 35px;
     height: 35px;
@@ -83,28 +101,31 @@ header svg {
     padding: 5px;
 }
 
-
+/* banner principal */
 .banner {
     min-width: 70%;
     margin: 25px auto;
     border: 1px solid #2f273d;
     border-radius: 15px;
     padding: 40px 40px;
-    background: linear-gradient(to right, #0f0b1a, #160e27);
+    background: linear-gradient(to right, #0f0b1a, #160e27); /* degradado de izquierda a derecha */
 }
 
+/* Texto pequeño del banner */
 .banner .small {
     display: flex;
     gap: 20px;
     align-items: center;
     color: #c7a1fe;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 2px; /* espacio entre letras */
     margin-top: 0;
 }
 
+/* Icono del texto pequeño */
 .small svg {width: 15px; }
 
+/* Texto grande blanco */
 .banner .big-white {
     font-size: xxx-large;
     font-weight: 900;
@@ -113,6 +134,7 @@ header svg {
     line-height: 30px;
 }
 
+/* Texto grande morado */
 .banner .big-color {
     font-size: xxx-large;
     font-weight: 900;
@@ -121,21 +143,25 @@ header svg {
     color: #c7a1fe;
 }
 
+/* Texto descriptivo */
 .smaller {color:#dfcfd9; line-height: 25px; margin-bottom: 30px;}
 
 
-
+/* barra de busqueda y gestion */
+/* es un div !! */
 .barraDeBusqueda { /* Contiene el buscador y gestor */
     display: grid;
-    grid-template-columns: 55% 1fr;
+    grid-template-columns: 55% 1fr; /* primera columna ocupa el 55%  (para el buscador)*/
     align-items: center;
     justify-content: center;
     gap: 20px;
     position: relative;
 }
 
-.barraDeBusqueda h2 {margin-top: 0;} /* titulos buscador y gestor */
+/* titulos del buscador y gestor */
+.barraDeBusqueda h2 {margin-top: 0;}
 
+/* Cajas del buscador y gestion */
 .buscarJuegos, .gestion {
     border-radius: 10px;
     background-color: #221830;
@@ -144,17 +170,17 @@ header svg {
     border: 1px solid #2f273d;
 }
 
-/* .barraDeBusqueda .buscar {
-    margin: 10px 0px 0px 0px;
-} */
 
-.buscar { /* Buscador con 2 campos (titulo y genero) */
+
+/* Buscador con 2 campos (titulo("q") y genero("selector")) */
+.buscar {
     margin: 25px auto;
     display: grid;
-    grid-template-columns: 1fr 200px;
+    grid-template-columns: 1fr 200px; /* campo de busqueda y selector */
     gap: 15px;
 }
 
+/* Estilos de los campos del buscador */
 .buscar input[type="search"], select{
     background-color: #15111f;
     padding: 10px 15px;
@@ -162,34 +188,38 @@ header svg {
     color: white;
 }
 
-/* LABELS: cada label con su campo (buscador) */
+/* labels, cada label con su campo (buscador) */
 .campo {
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* coloca el label encima del campo */
     gap: 6px;
 }
 
+/* Estilos de los labels */
 .campo label {
     font-size: 14px;
     font-weight: bold;
 }
 
+/* Titulo de la cabecera */
 .tituloHeader {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
+/* catalogo de videojuegos */
 #catalogo {
     width: 100%;
     margin: 20px auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr); /* crea 3 columnas iguales */
     gap: 20px;
     min-height: 600px;
     max-height: 600px;
 }
 
+/* tarjeta individual de cada videojuego */
 #catalogo .tarjeta {
     width: 100%;
     box-sizing: border-box;
@@ -201,16 +231,19 @@ header svg {
     margin: 5px 0;
 }
 
+/* imagen de cada tarjeta */
 .tarjeta img {
     height: 200px;
     width: 100%;
     display: block;
     border-radius: 10px 10px 0 0;
-    object-fit: fill;
+    object-fit: fill; /* ajusta la imagen al espacio */
 }
 
+/* informacion de la tarjeta */
 .tarjeta .info {padding: 15px;}
 
+/* genero del videojuego */
 .info .capsule {
     background-color: #351c4b;
     color: #dabff9;
@@ -221,34 +254,38 @@ header svg {
     font-weight: bold;
 }
 
+/* titulo del videojuego */
 .info .titulito {margin-top: 0; margin-bottom: 0px;}
 
+/* descripcion y año */
 .info .details {
     font-size: smaller; color: lightgray; line-height: 20px;
     margin-top: 0; margin-bottom: 0px;
 }
 
+/* contenedor de los detalles */
 .info .info2 {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-between; /* separa los elementos */
     align-items: center;
     gap: 10px;
 }
 
-/* css modal super basico */
+/* css modal basico("para aparecer y centrarse") */
 .modal{
     display: none;  /* ocultar el modal al entrar a la pagina  */
-    position: fixed;
+    position: fixed; /* mantiene el modal fijo en la pantalla */
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    justify-content: center;
-    align-items: center;
+    justify-content: center; /* centra horizontalmente */
+    align-items: center; /* centra verticalmente */
     z-index: 1000;
 }
-
+/* css avanzado modal */
+/* Contenido del modal */
 .modalContenido{
     background-color: #1c1527;
     padding: 25px;
@@ -259,7 +296,7 @@ header svg {
 /* modal quitar juego */
 .divQuitarJuego {
      display: none;
-     position: fixed;
+     position: fixed; /* mantiene el modal fijo */
      top: 0;
      left: 0;
      width: 100%;
@@ -270,6 +307,7 @@ header svg {
 
 }
 
+/* Contenido del modal de quitar juego */
 .modalQuitarContenido{
     background-color: #1c1527;
     padding: 25px;
@@ -278,16 +316,19 @@ header svg {
 
 }
 
+/* El selector ocupa todo el ancho */
 #formQuitarJuego #selectQuitarJuego {width: 100%;}
 
+/* contenedor de los botones */
 #formQuitarJuego .botoness {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-end; /* coloca los botones a la derecha */
     gap: 15px;
     margin: 10px;
 }
 
-.modalContenido input, 
+/* Estilos de los campos del modal */
+.modalContenido input,
 .modalContenido select {
     background-color: #15111f;
     padding: 10px 15px;
@@ -296,7 +337,9 @@ header svg {
     width: 90%;
 }
 
-/* Modal editar    */
+/* modal editar    */
+
+/* Contenido del modal de editar */
 .modalContenido1{
     width: 300px;
     background-color: #1c1527;
@@ -307,6 +350,7 @@ header svg {
     border-radius: 10px;
 }
 
+/* Contenedor del selector de editar */
 .div-selector-editar {
     display: none;  /* ocultar el modal al entrar a la pagina  */
     position: fixed;
@@ -319,23 +363,32 @@ header svg {
     z-index: 1000;
 }
 
+/* efecto al pasar el raton por los campos */
 input:hover, select:hover {
     box-shadow: 0px 0px 10px #D3BAFF;
 }
 
+/*  formulario hacia abajo (x)
+                           (X)
+                           (X)                        
+
+*/
 .form-add .modalContenido{
     display: flex;
     flex-direction: row !important;
 }
 
+/* label del campo de imagen */
 .campo-i label {font-weight: bold;}
 
-.modalContenido input, 
+/* Separacion de los campos y botones */
+.modalContenido input,
 .modalContenido button {
     margin-top: 5px;
     margin-bottom: 15px;
 }
 
+/* contenedor de botones */
 .buttons {display: flex; justify-content: end; gap: 10px;}
 
 /* css modal super basico quitar juego */
@@ -350,31 +403,38 @@ input:hover, select:hover {
     align-items: center;
 }
 
-/* RESPONSIVE */
+
+/* RESPONSIVE 768 px */
 @media (max-width: 768px) {
 
+    /* El body ocupa casi todo el ancho */
     body {width: 95%;}
 
+    /* El catalogo pasa a tener una columna */
     #catalogo {grid-template-columns: 1fr;}
 
+    /* Las tarjetas quedan centradas */
     #catalogo .tarjeta {
         width: 70%;
         margin: 5px auto;
     }
 }
 
+/* Adaptacion del buscador a movil */
 @media (max-width: 768px) {
 
+    /* El buscador y gestor se colocan en vertical */
     .barraDeBusqueda {
         display: flex;
         flex-direction: column;
         gap: 10px;
     }
 
+    /* Los campos ocupan todo el ancho */
     .barraDeBusqueda input,
     .barraDeBusqueda select,
     .barraDeBusqueda button {
         width: 100%;
-        box-sizing: border-box;
+        box-sizing: border-box; /* hace que el ancho y alto de un elemento incluyan también el padding y el borde. */
     }
 }
