@@ -285,7 +285,6 @@ selectorEditar.addEventListener("change",()=>{
 //funcion para verificar formulario si un dato esta vacio devuelve false 
 function verificarFormulario() {
 if(
-imagen.files[0] &&
     titulo.value.trim() &&
     generoNuevo.value.trim() &&
     descripcion.value.trim() &&
