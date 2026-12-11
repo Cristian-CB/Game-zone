@@ -41,7 +41,7 @@ juegos = [
         "imagen": "img/hollowknight.jpg",
         "titulo": "Hollow Knight",
         "descripcion": "Exploración y combate",
-        "precio": 25,
+        "precio": 25.49,
         "anio": 2017,
         "genero": "Metroidvania"
     },
@@ -49,7 +49,7 @@ juegos = [
         "imagen": "img/thelastofus.jpg",
         "titulo": "The Last of Us Part II",
         "descripcion": "Supervivencia postapocalíptica",
-        "precio": 30,
+        "precio": 29.99,
         "anio": 2020,
         "genero": "Supervivencia"
     },
@@ -57,7 +57,7 @@ juegos = [
         "imagen": "img/fc26.jpg",
         "titulo": "EA Sports FC 26",
         "descripcion": "Simulador de fútbol",
-        "precio": 50,
+        "precio": 49.99,
         "anio": 2025,
         "genero": "Deportes"
     },
@@ -73,7 +73,7 @@ juegos = [
         "imagen": "img/zelda.jpg",
         "titulo": "The Legend of Zelda: Ocarina of Time",
         "descripcion": "Aventura de fantasía",
-        "precio": 90,
+        "precio": 89.99,
         "anio": 2026,
         "genero": "Aventura"
     },
@@ -89,7 +89,7 @@ juegos = [
         "imagen": "img/elden.jpg",
         "titulo": "Elden Ring",
         "descripcion": "RPG de mundo abierto",
-        "precio": 40,
+        "precio": 35.49,
         "anio": 2022,
         "genero": "RPG"
     },
@@ -97,7 +97,7 @@ juegos = [
         "imagen": "img/rdr.jpg",
         "titulo": "Red Dead Redemption 2",
         "descripcion": "Aventura de vaqueros en el Salvaje Oeste",
-        "precio": 39.99,
+        "precio": 35.49,
         "anio": 2018,
         "genero": "Acción"
     },
