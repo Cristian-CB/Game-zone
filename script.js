@@ -120,6 +120,31 @@ async function cargarJuegos() {
 cargarJuegos()
 
 
+
+
+
+async function registrarJuego(juego) {
+    try{
+
+        const respuesta = await fetch("/videojuegos",{
+            method:"POST",
+            headers:{"Content-Type" : "application/json"},
+            body:JSON.stringify(juego)
+        })
+
+        if(!respuesta.ok){
+            throw new Error("error al registrar juego")
+        }
+        cargarJuegos()
+    }
+    catch(Error){
+        console.log("Error al registrar juego" , Error.status);
+        
+    }
+    
+}
+
+
 // mostrar generos de forma dinamica 
 function mostrarGeneros(lista){
 
@@ -311,6 +336,7 @@ if (juegoEditando === null){
 // aunque en el html tengamos required --> verificamos los datos del formulario
 
         if (verificarFormulario()) {
+
     nuevoJuego = {
         imagen:  URL.createObjectURL(imagen.files[0]),    
         titulo: titulo.value,
@@ -318,11 +344,13 @@ if (juegoEditando === null){
         descripcion: descripcion.value,
         anio: anio.value,
         precio : precio.value
+        
     };
 
-    lista.push(nuevoJuego);}
+    registrarJuego(nuevoJuego);
+}
 
-    {console.log("vacio");}
+   else {console.log("vacio");}
 
 // si juego editado no es null eso es que vamos a editar 
 } else {
