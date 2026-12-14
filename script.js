@@ -145,6 +145,32 @@ async function registrarJuego(juego) {
 }
 
 
+    async function deleteGames(game){
+try{
+    const respuesta = await fetch(`/videojuegos?titulo=${game}`, {
+        method:"DELETE",
+        
+    })
+    
+        if(!respuesta.ok){
+            throw new Error("error al registrar juego")
+        }
+        await cargarJuegos()
+    }
+    catch(Error){
+        console.log("Error al registrar juego" , Error.status);
+        
+    }
+}
+
+
+
+
+
+
+
+
+
 // mostrar generos de forma dinamica 
 function mostrarGeneros(lista){
 
@@ -218,25 +244,15 @@ botonCancelarModalQuitarJuego.addEventListener("click",()=>{
 
 
 // evento que se activa al presionar boton retirar juego --> modal quitar juego
-formQuitarJuego.addEventListener("submit", (evento) => {
+formQuitarJuego.addEventListener("submit", async(evento) => {
     evento.preventDefault();
     //evitar recarga
 
-    const borrar = selectorQuitarJuego.value; // guarda opcion seleccionada 
+    const gameToDelete = selectorQuitarJuego.value; // guarda opcion seleccionada 
 
-    console.log("Juego seleccionado:", borrar);
-    console.log("Lista:", lista);
-
-    const indice = lista.findIndex((juego) => juego.titulo === borrar); //busca el indice de la opcion en el array
-
-    
-
-    if (indice !== -1) { //comprobacion de si existe (no haria falta )
-        lista.splice(indice, 1); // borra del array
-    }
+    await deleteGames(gameToDelete)
 
     cerrarModal(divQuitarJuego)
-    filtrarJuegos();
 });
 
 
