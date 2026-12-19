@@ -1,6 +1,20 @@
+
+
+
+import { filtrarJuegos,mostrarJuegos,mostrarGeneros , cerrarModal , abrirModal } from "./js/funciones.js"
+
+import { cargarJuegos,registrarJuego , deleteGames } from "./js/crud.js"
+
+
+
+
+
+
+
 //botones primer modal -- juego nuevo
 const btnN = document.getElementById("btnN") //boton nuevo juego
 const modal = document.getElementById("modal") // para abrir el modal de nuevo juego
+
 const cerrar = document.getElementById("cancelar") // boton cancelar dentro del modal
 const enviar = document.getElementById("enviar")// boton anadir juego
 
@@ -39,176 +53,21 @@ const anio = document.getElementById("ano");
 const precio = document.getElementById("precio")
 const imagen = document.getElementById("imagen")
 
-
-
-
-
 let lista = [] //array donde se guardan los juegos
 
 
-//funcion que filtra juegos por q y selector 
-function filtrarJuegos() {
-
-    const texto = buscador.value.toLowerCase();
-    const textoSelector = selector.value.toLowerCase();
-
-    const filtradas = lista.filter(juego => {
-
-        return juego.titulo.toLowerCase().includes(texto) && 
-            (textoSelector === "" || textoSelector === juego.genero.toLowerCase());
-    });
-    mostrarJuegos(filtradas);
-}
 
 
 
 console.log(catalogo);
 //mostrar juegos de forma dinamica 
-function mostrarJuegos(juegoss) {
-    
-    catalogo.innerHTML = "";
-    // no hay juegos 
-    if (juegoss.length === 0) {
-
-        catalogo.innerHTML = "<p>No se encontraron videojuegos.</p>";
-        return;
-    }
-    // pintar juegos de forma dinamica 
-    juegoss.forEach(juego => {
-        //anadir contenido a catalogo
-         catalogo.innerHTML += `
-            <article class='tarjeta'>
-                <img src='${juego.imagen}' alt='${juego.titulo}'>
-                <div class='info'>
-                    <p class='capsule'>${juego.genero}</p>
-                    <h3 class='titulito'>${juego.titulo}</h3>
-                    <div class='info2'>
-                    <p class='details'>${juego.descripcion} · ${juego.anio}</p>
-                    <p class='capsule'>${juego.precio === 0 ? "Gratis" : juego.precio+"€"}</p>
-                    </div>
-                </div>
-            </article>
-        `;
-    });
-  
-}
-
 
 
 // obtener juegos enviando una peticion a nuestro servidor (main.py)
-async function cargarJuegos() {
-    try {
-        //petición HTTP al servidor para obtener información del endpoint
-        //await espera respuesta 
 
-        const respuesta = await fetch("/videojuegos");
-
-        if (!respuesta.ok) {
-            throw new Error("Error al cargar los videojuegos.");
-        }
-        //espera a q le llegue respuesta 
-        lista = await respuesta.json();
-        console.log(lista);
-        mostrarJuegos(lista);
-        mostrarGeneros(lista)
-//error del servidor 
-    } catch (error) {
-        //mensaje de error
-        console.log("Ha ocurrido un error: ", error);
-    }
-}
-cargarJuegos()
+lista = await cargarJuegos(catalogo,selector)
 
 
-
-
-
-async function registrarJuego(juego) {
-    try{
-
-        const respuesta = await fetch("/videojuegos",{
-            method:"POST",
-            headers:{"Content-Type" : "application/json"},
-            body:JSON.stringify(juego)
-        })
-
-        if(!respuesta.ok){
-            throw new Error("error al registrar juego")
-        }
-        cargarJuegos()
-    }
-    catch(Error){
-        console.log("Error al registrar juego" , Error.status);
-        
-    }
-    
-}
-
-
-    async function deleteGames(game){
-try{
-    const respuesta = await fetch(`/videojuegos?titulo=${game}`, {
-        method:"DELETE",
-        
-    })
-    
-        if(!respuesta.ok){
-            throw new Error("error al registrar juego")
-        }
-        await cargarJuegos()
-    }
-    catch(Error){
-        console.log("Error al registrar juego" , Error.status);
-        
-    }
-}
-
-
-
-
-
-
-
-
-
-// mostrar generos de forma dinamica 
-function mostrarGeneros(lista){
-
-
-    let generos = []; //array donde se guardan generos solo !repetidos 
-    lista.forEach(j => {
-        if(!generos.includes(j.genero)){
-            generos.push(j.genero);
-        }}
-    )
-    //recorre la lista comprobando que ese genero no este en la lista utilizando un includes 
-    // si no esta ese genero en el array lo anade 
-
-    //pintar los generos !repetidos en el selector genero
-    generos.forEach(genero => {
-        const opcion = document.createElement("option")
-        opcion.value=genero
-        opcion.textContent=genero
-        selector.appendChild(opcion)
-    });
-}
-
-
-
-
-
-
-//funciones para eventos
-
-function cerrarModal(modal){
-//cambiar el estilo display para hacer desaparecer los modales 
-modal.style.display="none"
-}
-function abrirModal(modal){
-//cambiar el estilo display para hacer aparecer los modales
-modal.style.display="flex"
-
-}
 
 
 
@@ -218,10 +77,10 @@ modal.style.display="flex"
 // modal quitar juego
 
 //cuando le das al boton quitar juego se activa este evento,cargando todos los titulos de los juegos en el selector 
-botonQuitarJuego.addEventListener("click",()=>{
+botonQuitarJuego.addEventListener("click", ()=>{
      selectorQuitarJuego.innerHTML = "";
     
-    lista.forEach(juego=>{
+     lista.forEach(juego=>{
         
         const opcionQuitarJuego = document.createElement("option")
         opcionQuitarJuego.value = juego.titulo
@@ -250,26 +109,27 @@ formQuitarJuego.addEventListener("submit", async(evento) => {
 
     const gameToDelete = selectorQuitarJuego.value; // guarda opcion seleccionada 
 
-    await deleteGames(gameToDelete)
+     lista = await deleteGames(gameToDelete,catalogo,selector)
+    cerrarModal(divQuitarJuego)           
 
-    cerrarModal(divQuitarJuego)
 });
 
-
 // eventos de cerrar modal anadir juegos
-btnN.addEventListener("click",()=>{    // click al boton anadir juego 
-   abrirModal(modal) 
+btnN.addEventListener("click",()=>{ 
+    // click al boton anadir juego 
+    abrirModal(modal) 
+    return cerrar
 })
 cerrar .addEventListener("click",() => {
-   cerrarModal(modal)    
+    cerrarModal(modal)    
 })
 
 
 // evento para filtrar cuando "escucha" un input llama a la funcion filtrar juegos
-buscador.addEventListener("input", filtrarJuegos)
+buscador.addEventListener("input", ()=> filtrarJuegos(lista, buscador, selector, catalogo))
 
 // evento para filtrar cuando "escucha" un cambio de opcion llama a la funcion filtrar juegos
-selector.addEventListener("change",filtrarJuegos)
+selector.addEventListener("change", () => filtrarJuegos(lista, buscador, selector, catalogo))
 
 
 
@@ -280,7 +140,7 @@ selector.addEventListener("change",filtrarJuegos)
 editar.addEventListener("click", ()=>{
 
     abrirModal(divEditar) // te abre un div con un selector
-    
+    selectorEditar.textContent=""
     //Te genera las opciones ("titulos") dinamicamente 
     lista.forEach(juego=>{
         const opcion = document.createElement("option")
@@ -337,7 +197,7 @@ if(
 
 
 let nuevoJuego;
-formulario.addEventListener("submit", (event) => {
+formulario.addEventListener("submit", async (event) => {
     //evito la recarga
     event.preventDefault();
     /*imagen.value devuelve la ruta falsa del archivo, no la imagen.
@@ -363,7 +223,9 @@ if (juegoEditando === null){
         
     };
 
-    registrarJuego(nuevoJuego);
+   lista = await registrarJuego(nuevoJuego,catalogo,selector);
+   console.log(lista);
+   
 }
 
    else {console.log("vacio");}
@@ -396,10 +258,10 @@ if (juegoEditando === null){
     //array.from convierte en un array las opciones del selector
     //el forEach para q revise el genero de  todos los juegos
     //el some comprueba si al menos un elemento del array cumple una condición.
-    lista.forEach( juego => { existe =  Array.from(selector.options).some(opcion => {
-    return opcion.value.toLowerCase() === juego.genero.toLowerCase();})
+    
+     const existe = Array.from(selector.options).some(opcion => {
+    return opcion.value.toLowerCase() === generoNuevo.value.toLowerCase();
 });
-
 
 
 
@@ -416,7 +278,7 @@ if (!existe) {
 }
 
 //filtro y muestro
-filtrarJuegos()
+filtrarJuegos(lista,buscador,selector,catalogo)
 formulario.reset() //reseteo el formulario
 cerrarModal(modal)
 juegoEditando = null

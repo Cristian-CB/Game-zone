@@ -4,9 +4,13 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles # para leer archivos estaticos (img/jpg)
 from fastapi.responses import FileResponse # para devolver archivos
 from pydantic import BaseModel
-import datos
-print("ARCHIVO DATOS:", datos.__file__)
-print("VIDEOJUEGOS INICIALES:", len(datos.juegos))
+
+
+#import de la lista videojuegos
+from datospy.datos import juegos
+
+#importacion del modelo videojuego 
+from modelospy.modelos import videojuego
 
 app=FastAPI() # crea la aplicacion de FastAPI
 
@@ -14,12 +18,11 @@ BASE_DIR = Path(__file__).resolve().parent ## obtiene la carpeta donde está mai
 
 # permite acceder a las imagenes de la carpeta img desde el navegador
 app.mount("/img", StaticFiles(directory=BASE_DIR / "img"), name="img")
+app.mount("/js", StaticFiles(directory=BASE_DIR / "js"), name="js")
+
 
 # array que contiene todos los videojuegos con sus datos
-juegos = datos.juegos
 
-#importacion de modelos
-from modelos import videojuego
 
 
 # ENDPOINTS
@@ -66,13 +69,12 @@ def registrarVideojuegos(nuevoJuego:videojuego):
 
 @app.delete("/videojuegos")
 def eliminarVideoJuego(titulo:str):
-    print("sdafasdafdasdaf")
     eliminado = False
     for juego in juegos:
         if juego["titulo"] == titulo :
             juegos.remove(juego)
             eliminado = True
-            return {"mensaje":'Juego eliminado',"hola":juegos}
+            return {"Lista":juegos}
     if not eliminado:
         return {"mensaje":'Juego no encontrado'}
     
