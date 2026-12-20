@@ -89,8 +89,4 @@ modal.style.display="flex"
 
 export{
     cerrarModal, abrirModal , mostrarGeneros ,mostrarJuegos , filtrarJuegos
-
-
-
-
 }
