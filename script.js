@@ -1,7 +1,7 @@
 
 import {filtrarJuegos, mostrarJuegos, mostrarGeneros,cerrarModal,abrirModal} from "./js/funciones.js";
 
-import { cargarJuegos,registrarJuego, deleteGames} from "./js/crud.js";
+import { cargarJuegos,registrarJuego, deleteGames, updateGames} from "./js/crud.js";
 
 import {eventoQuitarJuego,eventoBotonCancelar,eventoEliminarJuego} from "./js/eventosEliminar.js";
 
@@ -44,7 +44,7 @@ eventoBotonEditar(lista);
 eventoEditarJuego(lista);
 
 // Evento para añadir o editar videojuegos
-anadir(lista, buscador, selector, catalogo, registrarJuego, filtrarJuegos);
+anadir(lista, buscador, selector, catalogo, registrarJuego, filtrarJuegos , updateGames);
 
 
 //eventos para filtrar

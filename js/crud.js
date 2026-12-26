@@ -53,6 +53,27 @@ export async function registrarJuego(juego,catalogo,selector) {
 
 
 
+
+
+
+
+
+export async function updateGames(juego, titulo, catalogo, selector) {
+
+    const respuesta = await fetch(`/videojuegos?titulo=${encodeURIComponent(titulo)}`, {
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(juego)
+    });
+
+    if (!respuesta.ok) {
+        throw new Error("Error al editar juego");
+    }
+
+    return await cargarJuegos(catalogo, selector);
+}
+
+
  export async function deleteGames(game, catalogo, selector) {
     try {
         const respuesta = await fetch(`/videojuegos?titulo=${game}`, {
@@ -69,3 +90,5 @@ export async function registrarJuego(juego,catalogo,selector) {
         console.log("Error al eliminar juego", error);
     }
 }
+
+

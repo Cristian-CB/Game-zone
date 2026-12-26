@@ -1,4 +1,5 @@
 
+import { updateGames } from "./crud.js";
 import { abrirModal, cerrarModal } from "./funciones.js";
 
 const formulario = document.getElementById("formulario");
@@ -79,7 +80,7 @@ function eventoEditarJuego(lista) {
     });
 }
 
-function anadir(lista, buscador, selector, catalogo, registrarJuego, filtrarJuegos) {
+function anadir(lista, buscador, selector, catalogo, registrarJuego, filtrarJuegos , updateGames) {
 
     let nuevoJuego;
     const elementos = obtenerElementos();
@@ -109,8 +110,7 @@ function anadir(lista, buscador, selector, catalogo, registrarJuego, filtrarJueg
                 anio: elementos.anio.value,
                 precio: elementos.precio.value,
                 imagen: elementos.imagen.files[0]
-                    ? URL.createObjectURL(elementos.imagen.files[0])
-                    : ""
+                ? URL.createObjectURL(elementos.imagen.files[0]): ""
             };
 
             lista = await registrarJuego(nuevoJuego, catalogo, selector);
@@ -118,16 +118,16 @@ function anadir(lista, buscador, selector, catalogo, registrarJuego, filtrarJueg
         } else {
 
             // Editamos el juego con los datos del formulario
-            juegoEditando.titulo = elementos.titulo.value;
-            juegoEditando.genero = elementos.generoNuevo.value;
-            juegoEditando.descripcion = elementos.descripcion.value;
-            juegoEditando.anio = elementos.anio.value;
-            juegoEditando.precio = elementos.precio.value;
-
-            // Si seleccionamos una imagen nueva, sustituimos la anterior
-            if (elementos.imagen.files[0]) {
-                juegoEditando.imagen = URL.createObjectURL(elementos.imagen.files[0]);
-            }
+            const titulo = juegoEditando.titulo
+             juegoEditando = {
+            titulo : elementos.titulo.value,
+            genero : elementos.generoNuevo.value,
+            descripcion : elementos.descripcion.value,
+            anio : elementos.anio.value,
+            precio : elementos.precio.value,
+            imagen: elementos.imagen.files[0]
+            ? URL.createObjectURL(elementos.imagen.files[0]): juegoEditando.imagen }
+            lista = await updateGames(juegoEditando, titulo, catalogo, selector);
         }
 
         // Tanto para si editas como si creas

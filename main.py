@@ -84,6 +84,21 @@ def eliminarVideoJuego(titulo:str):
         
 
 
+@app.put("/videojuegos")
+def modificarVideojuego (titulo:str, nuevoJuego:videojuego):
+    for juego in juegos:
+        if juego["titulo"] == titulo:
+              juego["imagen"]= nuevoJuego.imagen
+              juego ["titulo"] = nuevoJuego.titulo
+              juego ["descripcion"]= nuevoJuego.descripcion
+              juego ["precio"]= nuevoJuego.precio
+              juego ["anio"]= nuevoJuego.anio
+              juego ["genero"]= nuevoJuego.genero
+              return {"mensaje": "juego modificado"}
+    return {"mensaje": "erro modificando"}
+        
+                
+
 
 
 
